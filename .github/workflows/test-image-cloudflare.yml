@@ -848,6 +848,34 @@ jobs:
                       "Set the complete bowl on a warm honey-oak worktop with a little flour dusting, a wooden dough scraper and a natural linen cloth. Warm inviting Italian home-kitchen cookbook styling, three-quarter overhead view, natural window light, bowl fully visible with breathing room.",
                       "Absolutely no text, letters, labels, packaging, logo or watermark."
                   ]
+                  ,"r-cf3eca399d": [
+                      "Keep the exact recipe identity: cooked salmon fillets with clearly visible tender cooked leeks and lemon sauce. Show two whole salmon portions and abundant soft sliced leeks; the leek must look like silky cooked vegetable ribbons, never pasta or noodles. The pale lemon sauce must visibly coat the leeks and lightly surround the salmon. No pasta, no rice, no other vegetables.",
+                      "Distinct editorial scene: serve in a wide shallow handmade ivory oval platter with a fine dark rim, placed on a muted deep petrol-blue tablecloth. Add a folded ochre napkin far behind the platter and a small vintage silver fork at the lower left; no wooden board, no ramekin, no lemon wedges. Three-quarter low angle, warm directional window light, elegant French coastal cookbook mood, complete platter visible."
+                  ],
+                  "r-7ac321af8c": [
+                      "Show a complete cod fillet gently cooked and nestled in a generous glossy Provençal tomato sauce with the listed Mediterranean vegetables and herbs. The cod must remain a recognizable thick white fillet, not flakes, and the tomato sauce must be clearly visible around and over part of the fish. No salmon, no pasta, no rice.",
+                      "Distinct Provençal lunch scene: present in a shallow rustic terracotta gratin dish on a pale warm plaster tabletop, with a red-and-cream checked linen cloth entering from the upper right and a few fresh basil leaves beside the dish. No wooden board, no blue cloth, no ramekin, no cutlery arrangement. Three-quarter overhead view, bright late-morning sunlight and natural soft shadows, full dish visible."
+                  ],
+                  "r-cac89622a2": [
+                      "Show ONLY a generous quantity of finished homemade bolognese tomato-meat sauce, not pasta and not a plated meal. The sauce itself is the hero in a wide low glass serving bowl or elegant small copper saucepan, thick and rich with clearly visible finely minced beef, tomato, carrot, onion and herbs. No spaghetti, no penne, no bread, no cheese.",
+                      "Distinct Italian kitchen editorial scene: place the glass bowl on a dark charcoal stone counter with a folded cream-and-rust striped tea towel partly visible at the far left. Add a small vintage metal ladle resting beside the bowl and two tiny basil leaves, no ramekin, no wooden table, no extra ingredients. Slightly elevated three-quarter angle, warm focused side light, vivid deep-red sauce, entire bowl visible."
+                  ],
+                  "r-ff99d9e090": [
+                      "Show a true finished red lentil dahl: thick, creamy golden-orange lentils cooked down into a softly textured curry, served alone in a broad shallow hand-painted Indian-inspired ceramic bowl. The cooked lentils must be clearly visible and abundant, with a restrained swirl of coconut milk and a few coriander leaves only if consistent with the recipe. No rice, no naan, no meat, no chickpeas.",
+                      "Distinct refined Indian cookbook staging: bowl on a richly patterned indigo-and-rust cotton table runner over a warm pale limestone surface. Add a small brass spoon at the lower edge and three tiny bowls of the recipe spices far in the background only; no wood tabletop, no linen napkin, no lemon. Overhead diagonal composition, warm inviting light, strong but natural color, full bowl visible."
+                  ],
+                  "r-3a7b357b85": [
+                      "Show a smooth, velvety pumpkin or squash soup, fully blended with no visible chunks, in a large elegant shallow soup plate. The surface must be silky and even, deep warm autumn orange, with only a delicate cream swirl and a few tiny pumpkin seeds if appropriate. It must unmistakably look like soup, not puree, roasted vegetables or stew.",
+                      "Distinct autumn dining-room scene: serve in a wide matte dark forest-green porcelain soup plate on a softly textured warm grey stone tabletop. Add a muted burnt-orange woven runner crossing the far background and one small autumn leaf near the upper edge; no wooden board, no ramekin, no second bowl, no spoon beside the plate. Three-quarter view, golden late-afternoon light, complete plate visible."
+                  ],
+                  "r-45b3ac4798": [
+                      "Show a smooth, fully blended tomato and fresh basil velouté, vivid tomato-red and glossy, in a broad white porcelain soup plate with a delicate thin green rim. The soup must be completely smooth, with no chunks, no cream-heavy pale surface and no visible vegetable pieces. A few tiny basil leaves may float on top. No pumpkin, no carrot, no pasta, no bread.",
+                      "Distinct bright Italian trattoria scene: place the soup plate on a white-and-soft-green striped tablecloth, with a small folded red napkin at the far left and a simple silver soup spoon laid horizontally near the lower edge. Add only a tiny basil sprig outside the plate. No wood tabletop, no stone background, no ramekin, no linen napkin. Straight overhead view, clear midday window light, fresh lively red-and-green palette, whole plate visible."
+                  ],
+                  "r-089cee7987": [
+                      "Show a smooth, fully blended carrot, coconut milk and curry soup, rich vivid orange with a silky creamy texture, in a deep matte midnight-blue ceramic bowl. The surface must be smooth and liquid-velvety, not chunky, not a vegetable stew. A restrained thin coconut-milk swirl and a tiny pinch of curry may be visible. No tomato, no pumpkin chunks, no lentils, no rice.",
+                      "Distinct sophisticated evening cookbook scene: bowl on a deep plum-coloured woven table covering, with a small brass spoon placed diagonally at the upper left and one short raw carrot with a few green tops at the far edge; a small coconut half may sit far behind, secondary. No wooden surface, no pale linen, no ramekin, no herbs scattered everywhere. Three-quarter overhead view, warm directional light with gentle rich shadows, entire bowl visible."
+                  ]
               }
               if rid in retakes:
                   prompt = retakes[rid]
