@@ -758,6 +758,26 @@ jobs:
                       "Show one rustic baked wholemeal bread loaf, golden-brown crust, with two or three slices cut and placed beside it to reveal a dense but airy wholegrain crumb. The loaf must unmistakably be bread, not meatloaf, pâté, cake or a molded savory dish.",
                       "Use only wholemeal flour, warm water, dry baker's yeast, salt and olive oil. No seeds, nuts, cheese, herbs, meat, vegetables or toppings.",
                       "Set the loaf on a wooden bread board over a warm natural linen tablecloth, with a simple bread knife beside it and a few natural crumbs. Entire loaf visible, warm directional daylight, inviting artisan bakery cookbook styling."
+                  ],
+                  "r-ed96c4899e": [
+                      "Photorealistic premium French cookbook photograph of an unmistakable traditional homemade brandade de morue.",
+                      "Show the dish as a generous creamy, rustic mashed brandade, not a plain fish fillet and not a plate of separate potato chunks. The cooked white cod must be flaked and folded throughout the mashed potatoes, creating a unified thick creamy brandade with visible fine fish flakes.",
+                      "Use only cod or morue, potatoes, milk, garlic, fresh parsley and a golden grated Parmesan topping. Show the top lightly gratinéed with a few golden spots, and one spoonful lifted at the edge to reveal the creamy fish-and-potato texture.",
+                      "Serve in a shallow oval ceramic gratin dish with the entire rim visible, on a warm honey-oak table with a small linen napkin and a simple serving spoon. Warm natural window light, appetizing golden crust and creamy interior. No whole fish fillet, no fries, no salad, no unrelated vegetables, no text, no watermark."
+                  ],
+                  "r-3ad7aa939f": [
+                      "Photorealistic premium French cookbook photograph of four authentic bell peppers stuffed with meat and rice.",
+                      "Show four whole bell peppers, clearly recognizable, with their tops removed and the peppers generously filled with a cooked mixture of browned minced meat, rice, finely chopped tomato, onion, garlic, paprika and basil. At least one pepper is cut open so the meat-and-rice stuffing is unmistakably visible.",
+                      "The peppers themselves must be the main subject. Show red, yellow and/or orange peppers, softened and lightly roasted, standing together in a shallow rustic ceramic baking dish. The filling must visibly contain both minced meat and rice, not just ground meat.",
+                      "Use only bell peppers, minced meat, rice, tomatoes, onion, garlic, paprika, fresh basil, olive oil, salt and pepper. No cheese topping, no couscous, no pasta, no zucchini, no aubergine and no side salad.",
+                      "Set the complete baking dish on a warm beige stone surface with a small folded olive-green linen napkin and a few basil leaves near the edge. Three-quarter overhead view, warm directional daylight, rich appetizing colors, whole dish and rim visible. No text, no logo, no watermark."
+                  ],
+                  "r-185194203e": [
+                      "Photorealistic premium French cookbook photograph of homemade raw pizza dough, before shaping and before baking.",
+                      "CRITICAL: show ONLY the pizza dough preparation. One large smooth elastic ball of pale dough, lightly dusted with flour, resting in a wide rustic ceramic mixing bowl. A small piece of dough may be gently stretched beside it to show its soft elastic texture. This is dough, not a finished pizza.",
+                      "Use the basic dough ingredients only: flour, baker's yeast, water and olive oil. Do not depict tomato, mozzarella, basil, ham, mushrooms, salmon, cream or any toppings. Do not show a pizza, flatbread, baked crust or cooked dish.",
+                      "Set the complete bowl on a warm honey-oak worktop with a little flour dusting, a wooden dough scraper and a natural linen cloth. Warm inviting Italian home-kitchen cookbook styling, three-quarter overhead view, natural window light, bowl fully visible with breathing room.",
+                      "Absolutely no text, letters, labels, packaging, logo or watermark."
                   ]
               }
               if rid in retakes:
