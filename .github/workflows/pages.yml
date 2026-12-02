@@ -79,6 +79,13 @@ jobs:
           # Les photos 271 et 273 ont été refusées et restent à refaire.
           rm -f public/recipe-images/r-a4f8af9be1.webp public/recipe-images/r-8cfb8fe28b.webp
           test "$(find public/recipe-images -maxdepth 1 -name '*.webp' | wc -l)" -eq 58
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/recipe-images
+          if ! git diff --cached --quiet; then
+            git commit -m "Ajouter les photos de recettes générées et validées"
+            git push origin "$GITHUB_REF_NAME"
+          fi
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ github.ref == 'refs/heads/main' && '/Dans-mon-assiette' || '/Dans-mon-assiette/previews/travail-cuisine-chic-ouf-design' }}
