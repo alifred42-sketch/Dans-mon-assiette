@@ -62,18 +62,18 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p public/recipe-images
-          for run_id in \\
-            46381077043 46382599376 46383392071 \\
-            46384258932 46385271005 46385770373 46386741085 46446113000 \\
-            46655341707 46657688798 46663127743 \\
-            46664645568 46688973737 46692219856 \\
-            46837304331 46838812340 46839431121 \\
+          for run_id in \
+            46381077043 46382599376 46383392071 \
+            46384258932 46385271005 46385770373 46386741085 46446113000 \
+            46655341707 46657688798 46663127743 \
+            46664645568 46688973737 46692219856 \
+            46837304331 46838812340 46839431121 \
             46839835218 46841042167; do
             target="/tmp/recipe-photos-$run_id"
             mkdir -p "$target"
             gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name lot-photos-cuisine-chic-ouf --dir "$target"
             if [ -d "$target/generated-batch" ]; then
-              find "$target/generated-batch" -maxdepth 1 -type f -name '*.webp' -exec cp -f {} public/recipe-images/ \\\;
+              find "$target/generated-batch" -maxdepth 1 -type f -name '*.webp' -exec cp -f {} public/recipe-images/ \;
             fi
           done
           # Les photos 271 et 273 ont été refusées et restent à refaire.
