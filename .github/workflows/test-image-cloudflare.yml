@@ -1000,6 +1000,47 @@ jobs:
                       "SAUCE COCKTAIL LÉGÈRE : uniquement une sauce cocktail maison de couleur ROSE SAUMON / ROSE CORAIL, clairement rose et non blanche, beige ou orange foncé. Texture crémeuse, lisse, brillante et nappante. Coupelle en verre transparent et petite cuillère pour que la couleur rose soit évidente. Aucun plat ni salade.",
                       "DÉCOR 268 : coupelle sur nappe en lin vert sauge, plateau céramique crème mouchetée, petite cuillère dorée et deux crevettes en décor lointain seulement si cohérent avec la fiche. Vue trois-quarts. Pas de planche sombre ni fond rose."
                   ],
+                  "r-e85586d79b": [
+                      "SAUCE BASILIC LÉGÈRE : montrer uniquement une sauce froide épaisse et onctueuse au fromage blanc, intensément verte grâce à une grande quantité de feuilles de basilic finement mixées. Texture crémeuse avec de très fines particules vertes, parmesan finement incorporé, léger brillant d'huile d'olive. Pas de feuilles entières posées sur une sauce blanche, pas de pesto pur, pas de pâtes.",
+                      "DÉCOR DISTINCT 269 : présenter dans une petite coupelle artisanale en céramique bleu canard, posée sur une nappe en lin prune foncé. Quelques feuilles de basilic et une petite râpe à parmesan en arrière-plan, sans citron. Vue trois-quarts basse, lumière latérale chaude. Aucun bois clair, aucune assiette blanche, aucune cuillère en bois."
+                  ],
+                  "r-1ff349ef48": [
+                      "SAUCE YAOURT CITRONNÉE MÉDITERRANÉENNE : sauce froide blanche au yaourt, fluide mais nappante, avec zeste de citron jaune clairement visible, petites herbes ciselées et une pointe de cumin. Le citron doit être reconnaissable sans transformer la sauce en sauce verte au basilic. Montrer uniquement la sauce dans une petite saucière.",
+                      "DÉCOR DISTINCT 270 : saucière en céramique ocre sur une surface en pierre bleu-gris, linge rayé bleu cobalt et blanc, petit zeste de citron et quelques graines de cumin. Vue plongeante oblique, lumière vive méditerranéenne. Pas de bois blond, pas de bol blanc rond, pas de nappe beige."
+                  ],
+                  "r-a4f8af9be1": [
+                      "SAUCE CHAMPIGNONS CRÉMEUSE LÉGÈRE : montrer uniquement une sauce chaude épaisse et crémeuse, couleur beige noisette, avec de nombreuses lamelles de champignons de Paris bien visibles et des petits morceaux d'échalote fondante. Sauce à la crème légère, brillante et nappante, les champignons doivent être clairement reconnaissables et partiellement immergés. Pas de champignons crus entiers décoratifs, pas de viande, pas de pâtes.",
+                      "DÉCOR DISTINCT 271 : petite saucière basse en fonte émaillée bordeaux, posée sur une table en ardoise anthracite avec un torchon à carreaux vert sapin et crème. Petite fourchette ancienne à côté. Vue trois-quarts rapprochée, lumière chaude contrastée. Aucun bol blanc, aucun bois clair, aucun citron."
+                  ],
+                  "r-b07360fd58": [
+                      "SAUCE TOMATE PROVENÇALE MAISON : uniquement une sauce tomate mijotée, rouge profond, avec petits morceaux fondants d'oignon et d'ail, herbes de Provence visibles en fines particules. Texture épaisse, rustique et brillante, avec un peu d'huile d'olive en surface. Pas de tomate crue, pas de salade, pas de pâtes, pas de plat terminé.",
+                      "DÉCOR DISTINCT 272 : sauce dans une petite cocotte en terre cuite rouge foncé, sur un tissu provençal à motifs discrets bleu lavande et crème posé sur une table en pierre sable. Quelques brins de thym et une petite cuillère en métal noir. Vue trois-quarts, lumière d'été chaude. Aucun bol blanc, aucun bois clair, aucun citron."
+                  ],
+                  "r-8cfb8fe28b": [
+                      "COULIS TOMATE PIZZA LÉGER : montrer un coulis de tomate lisse, homogène et assez fluide, rouge vif, sans morceaux visibles, dans un petit pot verseur en verre épais. Une cuillère laisse couler un ruban régulier de coulis pour montrer sa texture. Origan séché et ail en poudre très fins, sans garniture de pizza, sans pâte, sans fromage, sans plat préparé.",
+                      "DÉCOR DISTINCT 273 : petit pot verseur sur un plateau rond en métal noir mat, posé sur une nappe à carreaux vert olive et crème. Quelques grains d'origan et une petite cuillère inox près du bord. Vue du dessus, lumière franche. Pas de bois blond, pas de ramequin blanc, pas de citron."
+                  ],
+                  "r-597a60e2de": [
+                      "BÉCHAMEL LÉGÈRE AU FROMAGE BLANC : montrer uniquement une sauce cuite, lisse, épaisse et nappante, ivoire pâle, parfaitement homogène. Elle doit ressembler à une vraie béchamel légère, sans œuf cru visible, sans jaune d'œuf entier, sans grumeaux ni ingrédients posés dessus. La sauce remplit une saucière et une cuillère laisse tomber un ruban crémeux. Aucun plat cuisiné, aucune pâte, aucun légume.",
+                      "DÉCOR DISTINCT 274 : saucière en céramique bleu nuit sur un plan de travail en terrazzo rose et brun, petit fouet inox posé en diagonale et torchon jaune safran. Vue trois-quarts latérale, lumière douce. Pas de bois clair, pas de bol blanc, pas de citron."
+                  ],
+                  "r-e692c705a1": [
+                      "SAUCE CHAMPIGNONS CRÉMEUSE LÉGÈRE AU FROMAGE BLANC : uniquement une sauce chaude aux champignons, plus claire et plus légère que la version à la crème. Montrer une base crémeuse ivoire au fromage blanc, avec des champignons coupés en petits quartiers et lamelles, échalote, ail et persil frais haché. Les champignons sont intégrés dans la sauce et restent très visibles ; texture généreuse, humide et nappante. Pas de champignons crus entiers, pas de viande, pas de pâtes.",
+                      "DÉCOR DISTINCT 275 : présenter dans un petit caquelon en céramique vert forêt, sur une nappe en coton terracotta, avec une cuillère de service en laiton et quelques feuilles de persil. Table en noyer foncé, angle légèrement au-dessus, lumière d'automne. Différent de la sauce champignons à la crème : aucun récipient bordeaux, aucune ardoise."
+                  ],
+                  "r-23de17a7d0": [
+                      "SAUCE TIKKA MASALA LÉGÈRE : uniquement une sauce indienne épaisse et veloutée, rouge orangé soutenu, à base de tomate et fromage blanc, avec des épices garam masala, paprika, oignon, ail et gingembre finement fondus. Surface satinée avec de très fines particules d'épices visibles et une touche discrète de coriandre fraîche. Pas de morceaux de poulet, pas de riz, pas de naan, pas de plat complet.",
+                      "DÉCOR DISTINCT 276 : sauce dans un petit bol en cuivre martelé, posé sur un tissu indigo profond et un plateau en bois sombre sculpté. Une petite cuillère en laiton et quelques graines d'épices à côté. Vue trois-quarts, lumière chaude et colorée. Aucun bol blanc, aucun citron, aucune nappe beige."
+                  ],
+                  "r-e91edd3409": [
+                      "SAUCE TAJINE MAROCAINE : uniquement une sauce chaude et parfumée, ambrée brun doré, légèrement brillante, avec oignon très finement fondu, miel et épices ras el hanout. Texture nappante, avec quelques herbes fraîches ciselées visibles. Montrer une sauce homogène et généreuse dans une petite saucière ; aucun morceau de viande, aucun couscous, aucun légume entier. ABSOLUMENT AUCUN TEXTE.",
+                      "DÉCOR DISTINCT 277 : saucière en céramique artisanale bleu profond et motifs géométriques sobres, sur un tapis de table tissé rouge brique et safran, plateau en cuivre patiné et quelques grains de coriandre au bord. Vue trois-quarts, lumière chaude de fin d'après-midi. Aucun bois clair, aucun bol blanc, aucun citron.",
+                      "NO TEXT, NO LETTERS, NO WORDS, NO TYPOGRAPHY, NO LABELS, NO WATERMARK, NO LOGO, NO WRITING anywhere in the image."
+                  ],
+                  "r-a699ffc3fe": [
+                      "SAUCE CURRY DOUX LÉGÈRE : uniquement une sauce cuite crémeuse et nappante, jaune curry doré, couleur bien lisible et uniforme, à base de crème légère et curry doux. La sauce doit être lisse, sans œuf, sans croûte gratinée, sans poudre sèche déposée en tas au centre. Montrer une cuillère qui soulève un ruban de sauce pour révéler sa texture. Aucun poulet, aucun riz, aucun légume.",
+                      "DÉCOR DISTINCT 278 : sauce dans une petite saucière en grès violet aubergine, sur une surface en pierre gris ardoise, avec un tissu à motifs graphiques vert anis et crème et une petite cuillère en inox. Vue plongeante décentrée, lumière douce mais contrastée. Pas de bois clair, pas de bol blanc, pas de citron."
+                  ],
               }
               if rid in retakes:
                   prompt = retakes[rid]
