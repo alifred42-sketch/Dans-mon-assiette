@@ -959,6 +959,46 @@ jobs:
                       "RECETTE FLAN SALÉ AUX LÉGUMES : montrer un VÉRITABLE FLAN SALÉ CUIT AU FOUR, avec une texture de flan aux œufs ferme mais moelleuse, lisse et légèrement tremblotante, pas une omelette, pas une quiche, pas un gratin ni une poêlée. Présenter un flan rond épais dans un petit moule à manqué en céramique, avec une part nette découpée et posée devant pour révéler l'intérieur jaune pâle, aéré et pris, contenant des petits morceaux de légumes cuits visibles et du fromage fondu. Le dessus est légèrement doré, le flan garde des bords nets et une épaisseur régulière. Pas de pâte, pas de croûte, pas de légumes crus posés dessus.",
                       "DÉCOR PERSONNALISÉ 258 : moule en céramique ivoire à bord cannelé sur un plateau en bois de hêtre blond, nappe en lin bleu ardoise, petite pelle à tarte en inox et une serviette à motif discret jaune safran. Vue trois-quarts basse pour montrer l'épaisseur et la part coupée, lumière chaude de cuisine familiale. Aucun plat à gratin rectangulaire, aucune poêle, aucun fond marbre blanc.",
                   ],
+                  "r-2d1e6933e4": [
+                      "POULET PAPRIKA, COURGETTES RÔTIES ET RIZ BASMATI : poulet doré au paprika, courgettes réellement rôties avec bords caramélisés et riz basmati blanc aux grains longs bien séparés. Trois éléments distincts, fidèles à la recette ; pas de légumes vapeur.",
+                      "DÉCOR 259 : assiette ovale bleu nuit sur table en chêne miel, linge à carreaux terracotta et crème au bord inférieur, fourchette vintage inox à gauche. Vue trois-quarts, lumière chaude. Aucun marbre ni bol de sauce."
+                  ],
+                  "r-6a536a8796": [
+                      "SAUCE SKYR CITRON : uniquement une sauce froide au skyr, épaisse, lisse, onctueuse, blanc ivoire avec léger zeste jaune, texture nappante. Petit bol en verre transparent et cuillère dessinant un ruban de sauce. Pas de plat ni salade.",
+                      "DÉCOR 260 : bol sur pierre rose poudré, serviette lin bleu ciel, zesteur inox et demi-citron discret. Vue trois-quarts. Pas de bois ni torchon à carreaux."
+                  ],
+                  "r-0aff2c7b56": [
+                      "LÉGUMES RÔTIS AU FOUR — CUISSON IMPÉRATIVEMENT VISIBLE : légumes cuits au four à chaleur vive, tendres avec bords brunis, zones caramélisées et marques de rôtissage nettes. Surface légèrement huilée, aspect chaud et doré. Surtout pas vapeur, bouillis, crus, pâles ou simplement poêlés. Montrer les légumes étalés en une couche sur une plaque de cuisson sombre, plusieurs faces bien dorées.",
+                      "DÉCOR 261 : plaque noire posée sur dessous-de-plat en liège, plan de travail pierre gris ardoise, gant de four en lin rouille à gauche et thym près du bord. Vue plongeante oblique. Pas d'assiette blanche ni décor citron."
+                  ],
+                  "r-01dfb0c638": [
+                      "SAUCE CITRONNÉE AUX HERBES : uniquement une sauce citronnée verte et très herbacée, pas une simple sauce au citron. Grande quantité d'herbes fraîches finement ciselées, bien visibles partout : persil, ciboulette, aneth ou herbes réellement listées. Couleur vert frais moucheté, texture fluide liée, nombreuses particules vertes. Le citron reste une note discrète. Saucière basse et cuillère montrant les herbes.",
+                      "DÉCOR 262 : saucière sur plateau en pierre vert sauge, linge coton violet prune, bouquet d'herbes et ciseaux de cuisine. Vue diagonale. Pas de citron entier, pas de fond rose."
+                  ],
+                  "r-ed136e86f9": [
+                      "SAUCE BLANCHE AUX HERBES FAÇON KEBAB LÉGER : uniquement une sauce blanche crémeuse et fraîche, nappante, avec herbes vertes finement hachées clairement visibles. Ni liquide comme vinaigrette ni pâte épaisse. Bol en grès brun clair, cuillère montrant la texture. Aucun kebab ni pain.",
+                      "DÉCOR 263 : bol sur set rond en jonc naturel, table bois foncé, linge vert olive à gauche et quelques feuilles d'herbes listées. Vue trois-quarts. Pas de pierre ni citron."
+                  ],
+                  "r-d810d08dfd": [
+                      "SAUCE CÉSAR LÉGÈRE : uniquement une sauce César crémeuse ivoire beige pâle, poivre et parmesan finement râpé visibles, texture nappante qui coule en ruban depuis une petite cuillère. Pot verseur bleu pétrole. Aucun plat ni salade. Image sans texte, lettres, mots, titre, étiquette, logo, filigrane ou écriture.",
+                      "DÉCOR 264 : pot sur nappe en lin jaune safran, table noyer moyen, petite râpe à parmesan inox et quelques grains de poivre. Vue trois-quarts. Aucun marbre ni citron."
+                  ],
+                  "r-f057cd27f7": [
+                      "SAUCE MOUTARDE LÉGÈRE : uniquement une sauce à la moutarde très identifiable, jaune moutarde soutenu et lumineux, crémeuse et lisse. La couleur doit être nettement plus marquée qu'une sauce blanche ou crème. Saucière ivoire à bec bien visible et petite trace de sauce étalée pour montrer le jaune franc. Sans texte, lettre, étiquette ou logo.",
+                      "DÉCOR 265 : saucière sur ardoise noire, linge rayé bleu marine et écru en bas à droite, petit pot de moutarde ancien sans étiquette lisible, cuillère laiton. Vue plongeante oblique. Pas de fond rose ni citron."
+                  ],
+                  "r-be34bab262": [
+                      "TZATZIKI LÉGER GREC : vrai tzatziki blanc épais et frais avec concombre abondant et très clairement visible : petits dés et fins filaments vert pâle avec peau verte répartis partout. On doit reconnaître immédiatement le concombre, pas une simple sauce blanche aux herbes. Ajouter les herbes de la fiche. Bol grec peu profond bleu cobalt. Aucun pain ni salade.",
+                      "DÉCOR 266 : bol sur nappe coton bleu et blanc à rayures méditerranéennes, table pierre beige sable, branche d'aneth et quelques rondelles de concombre à l'extérieur. Vue du dessus. Pas de bois foncé ni citron."
+                  ],
+                  "r-ed67aa8240": [
+                      "SAUCE BARBECUE LÉGÈRE : uniquement une sauce barbecue lisse, brillante, épaisse mais coulante, brun rouge profond/acajou avec nuance tomate fumée. Bol rustique noir mat, cuillère en bois laissant tomber un ruban de sauce. Pas de viande ni grillade. Image sans texte, lettre, mot, titre, étiquette, logo ou filigrane.",
+                      "DÉCOR 267 : bol sur planche en bois de cerisier foncé, linge denim bleu délavé au bord supérieur, quelques grains de poivre et thym. Vue trois-quarts, lumière chaude contrastée. Pas de marbre ni citron."
+                  ],
+                  "r-711331ddec": [
+                      "SAUCE COCKTAIL LÉGÈRE : uniquement une sauce cocktail maison de couleur ROSE SAUMON / ROSE CORAIL, clairement rose et non blanche, beige ou orange foncé. Texture crémeuse, lisse, brillante et nappante. Coupelle en verre transparent et petite cuillère pour que la couleur rose soit évidente. Aucun plat ni salade.",
+                      "DÉCOR 268 : coupelle sur nappe en lin vert sauge, plateau céramique crème mouchetée, petite cuillère dorée et deux crevettes en décor lointain seulement si cohérent avec la fiche. Vue trois-quarts. Pas de planche sombre ni fond rose."
+                  ],
               }
               if rid in retakes:
                   prompt = retakes[rid]
