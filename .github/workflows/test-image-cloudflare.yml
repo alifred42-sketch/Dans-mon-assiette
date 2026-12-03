@@ -1140,6 +1140,43 @@ jobs:
               }
               if rid in retakes:
                   prompt = retakes[rid]
+
+              # Reprises ciblées du 3 décembre 2026 après contrôle avec l'utilisatrice.
+              # Ces prompts imposent la fidélité aux fiches et une mise en scène distincte.
+              retakes_dec_03 = {
+                  "r-8ab1afdf0b": [
+                      "Photorealistic premium French cookbook photograph of a TRUE chicken parmentier, unmistakably a layered baked shepherd's pie, not a chicken-and-potato casserole.",
+                      "Show one generous individual oval stoneware baking dish with a clearly visible thick top layer of mashed potatoes, piped or fork-ridged and deeply golden with toasted gratin peaks. A serving portion has been cut and gently lifted so the distinct layers are unmistakable: underneath, moist shredded chicken with soft cooked carrot pieces, tender leek and onion; above, a substantial smooth mashed-potato topping with a light golden cheese crust. The chicken-and-vegetable filling must be visibly beneath the mash, not scattered on top.",
+                      "Use only the recipe ingredients: chicken breast, potatoes, carrots, leeks, onion, semi-skimmed milk, light grated cheese, olive oil, herbes de Provence, salt and pepper. No pastry, no rice, no pasta, no peas, no extra vegetables, no whole chicken pieces on top.",
+                      "Distinct warm family-kitchen scene: deep forest-green ceramic baking dish on a dark walnut table, folded rust-red linen napkin, a simple serving spoon at the side. Three-quarter angle that clearly reveals the browned mashed-potato top and the cut layered interior. Warm side light, inviting and abundant, complete dish visible, no white bowl, no pale wood."
+                  ],
+                  "r-99ffb7882d": [
+                      "Photorealistic premium cookbook photograph of a light Asian chicken noodle soup, served as a genuine hot liquid broth soup, never a dry stir-fry or wok.",
+                      "Show a large deep charcoal-blue ceramic bowl filled with clear golden chicken broth. Clearly visible inside the broth: fine Chinese egg noodles, thin fully cooked chicken breast strips, sliced Paris mushrooms and thin rings of spring onion on top. The soup must look moist and hot, with a little natural steam; noodles and chicken should be partly submerged but still identifiable.",
+                      "Strict ingredient fidelity: chicken breast, Chinese egg noodles, Paris mushrooms, chicken broth (1.2 litres), soy sauce, fresh ginger and spring onion/ciboule. Do not add carrots, peppers, bok choy, sesame seeds, coriander, chili, prawns, or any ingredient not listed. Soy and ginger belong in the broth, not as decorative piles.",
+                      "Distinct Asian-inspired but elegant scene: bowl on a dark indigo woven placemat over warm grey stone, a pair of dark lacquer chopsticks resting parallel on the right and one small ceramic soup spoon on the left. No bamboo board, no red cloth. Three-quarter overhead angle, rich but natural warm light, entire bowl rim visible."
+                  ],
+                  "r-a88f4d7c31": [
+                      "Photorealistic premium French cookbook photograph of a genuinely light composed salad made ONLY from the ingredients listed in the recipe.",
+                      "Show a fresh generous but light salad on a large shallow terracotta-pink ceramic plate: clearly recognizable quarters of hard-boiled eggs, juicy red tomato wedges, crisp cucumber half-moons and small soft white pieces or quenelles of fresh cheese. Keep each of the four ingredients distinct and easy to count; the fresh cheese must be visibly present, not replaced by feta cubes.",
+                      "Strict ingredient fidelity: eggs, tomatoes, cucumber and fresh cheese only, plus a restrained simple dressing if needed. No lettuce, no mixed salad leaves, no carrots, no avocado, no olives, no croutons, no seeds, no other vegetables or proteins.",
+                      "Distinct bright lunch scene: plate on a muted sage-green tabletop with a folded coral linen napkin at the lower edge and a simple silver fork. No wooden board, no ramekin, no lemon. Soft clear midday daylight, appetizing fresh colors, whole plate visible with breathing room."
+                  ],
+                  "r-3473de6e68": [
+                      "Photorealistic premium French cookbook photograph of a complete homemade apéro-dînatoire sharing platter. This is a SPECIFIC prepared platter recipe, not an abstract party theme.",
+                      "Show a beautifully composed generous oval serving board with clearly separated, identifiable portions: a small bowl of homemade tuna rillettes as the central dip; wholegrain breadsticks; neat carrot and cucumber sticks; small skewers alternating cherry tomatoes and mozzarella balls; rolled strips of sliced turkey breast; and a small cluster of unsalted almonds. Every listed component must be present and visually recognizable. The tuna rillettes should look creamy and homemade, not like packaged pâté.",
+                      "Strict ingredient fidelity: homemade tuna rillettes, 12 breadsticks, carrot and cucumber sticks, cherry tomato and mozzarella skewers, rolled turkey breast slices and unsalted almonds. No crisps, cheese cubes, sausage, olives, grapes, crackers, dips other than the tuna rillettes, or product packaging.",
+                      "Make it feel like a chic relaxed evening with friends: dark blue linen tablecloth, large irregular olive-wood board, a few small colorful handmade ceramic dishes and one subtle sprig of rosemary. Varied, abundant, appetizing and orderly, with every bite distinct. Warm evening side light, three-quarter overhead angle, no hands, no people, no text."
+                  ],
+                  "r-b872bd60fe": [
+                      "Photorealistic premium French cookbook photograph of a genuinely appetizing homemade thin-crust pizza, freshly baked and served whole.",
+                      "Show a round thin pizza with a beautifully browned crisp rim, glossy vivid tomato base clearly visible between toppings, golden melted mozzarella in small stretchy pools, distinct browned mushroom slices and pieces of ham. The pizza must look hot, juicy, colorful and freshly baked, with lightly blistered edges and a few tiny fresh herb flecks from the listed Italian seasoning. Make the topping generous and inviting without hiding the tomato base or turning it into an overloaded fast-food pizza.",
+                      "Strict ingredient fidelity: thin pizza dough, tomato passata/base, Paris mushrooms, ham, mozzarella (125 g) and Italian tomato-pizza seasoning. No pepperoni, no extra cheese, no olives, no peppers, no arugula, no cherry tomatoes, no additional toppings.",
+                      "Distinct artisan pizzeria scene: pizza on a dark matte round serving tray over a deep burgundy and cream checked tablecloth, a metal pizza wheel placed outside the crust and a few basil leaves only if consistent with the Italian seasoning. Low three-quarter angle to show the risen golden crust and melted cheese, warm directional pizzeria light, whole pizza visible, extremely appetizing, no pale wood and no white bowl."
+                  ]
+              }
+              if rid in retakes_dec_03:
+                  prompt = retakes_dec_03[rid]
               manifest.append({"id": rid, "name": name, "ingredients": ingredients, "prompt": " ".join(x for x in prompt if x)})
           Path("batch-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           if not manifest:
