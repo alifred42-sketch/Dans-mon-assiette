@@ -1,0 +1,62 @@
+name: Integrer les 4 photos validees du 3 decembre
+on:
+  push:
+    branches:
+      - travail-cuisine-chic-ouf-design
+    paths:
+      - .github/workflows/integrate-approved-dec03.yml
+permissions:
+  contents: write
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: travail-cuisine-chic-ouf-design
+          fetch-depth: 0
+      - name: Telecharger le lot valide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/15743934594/zip" -o batch.zip
+          mkdir -p /tmp/batch public/recipe-images
+          unzip -q batch.zip -d /tmp/batch
+          for id in r-8ab1afdf0b r-99ffb7882d r-3473de6e68 r-b872bd60fe; do
+            test -s "/tmp/batch/generated-batch/$id.webp"
+            cp "/tmp/batch/generated-batch/$id.webp" "public/recipe-images/$id.webp"
+          done
+      - name: Associer les photos aux fiches
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          ids = ["r-8ab1afdf0b", "r-99ffb7882d", "r-3473de6e68", "r-b872bd60fe"]
+          p = Path("lib/carnet.ts")
+          lines = p.read_text(encoding="utf-8").splitlines()
+          for rid in ids:
+              matches = [i for i, line in enumerate(lines) if line.lstrip().startswith('"' + rid + '"') and "image:" in line]
+              if len(matches) != 1:
+                  raise SystemExit(f"Association non unique pour {rid}: {len(matches)}")
+              i = matches[0]
+              before, rest = lines[i].split("image:", 1)
+              _, comma, tail = rest.partition(",")
+              if not comma:
+                  raise SystemExit(f"Format inattendu pour {rid}")
+              lines[i] = before + 'image: "/recipe-images/' + rid + '.webp",' + tail
+          p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+      - name: Verifier et publier
+        run: |
+          set -euo pipefail
+          for id in r-8ab1afdf0b r-99ffb7882d r-3473de6e68 r-b872bd60fe; do
+            test -s "public/recipe-images/$id.webp"
+            grep -q 'image: "/recipe-images/'"$id"'.webp"' lib/carnet.ts
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib/carnet.ts public/recipe-images/r-8ab1afdf0b.webp public/recipe-images/r-99ffb7882d.webp public/recipe-images/r-3473de6e68.webp public/recipe-images/r-b872bd60fe.webp
+          git commit -m "Integrer les 4 photos recettes validees [photos-integrated]"
+          git push origin travail-cuisine-chic-ouf-design
