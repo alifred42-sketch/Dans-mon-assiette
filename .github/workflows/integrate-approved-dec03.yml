@@ -33,20 +33,19 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
+          import re
           ids = ["r-8ab1afdf0b", "r-99ffb7882d", "r-3473de6e68", "r-b872bd60fe"]
           p = Path("lib/carnet.ts")
           lines = p.read_text(encoding="utf-8").splitlines()
           for rid in ids:
-              matches = [i for i, line in enumerate(lines) if line.lstrip().startswith('"' + rid + '"') and "image:" in line]
+              matches = [i for i, line in enumerate(lines) if re.search(r'"' + re.escape(rid) + r'"\\s*:', line) and '"image"' in line]
               if len(matches) != 1:
                   raise SystemExit(f"Association non unique pour {rid}: {len(matches)}")
               i = matches[0]
-              before, rest = lines[i].split("image:", 1)
-              _, comma, tail = rest.partition(",")
-              if not comma:
-                  raise SystemExit(f"Format inattendu pour {rid}")
-              lines[i] = before + 'image: "/recipe-images/' + rid + '.webp",' + tail
-          p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+              lines[i], n = re.subn(r'("image"\\s*:\\s*")[^"]*(")', r'\\1/recipe-images/' + rid + r'.webp\\2', lines[i], count=1)
+              if n != 1:
+                  raise SystemExit(f"Champ image introuvable pour {rid}")
+          p.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
           PY
       - name: Verifier et publier
         run: |
