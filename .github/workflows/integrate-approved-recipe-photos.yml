@@ -72,4 +72,4 @@ jobs:
           git commit -m "Intégrer les 10 photos recettes validées [photos-integrated]"
           git push origin travail-cuisine-chic-ouf-design
 
-# Relance contrôlée du workflow d’intégration
+# Relance contrôlée après correction du bloc Python d’association
