@@ -1,34 +1,38 @@
-# Audit des images recettes — 3 décembre 2026
+# Audit complet des photos de Cuisine Chic Ouf ! — 3 décembre 2026
 
-Branche contrôlée : `travail-cuisine-chic-ouf-design`  
 Dépôt : `alifred42-sketch/Dans-mon-assiette`  
-Catalogue : `data/carnet.json`  
-Association des images : `lib/carnet.ts`  
-Dossier local : `public/recipe-images/`
+Branche : `travail-cuisine-chic-ouf-design` (aucune modification de `main`)  
+Sources contrôlées : `data/carnet.json`, les 5 fichiers de recettes PDF, les recettes tendances et les 3 modules de fêtes, `lib/carnet.ts`, `public/recipe-images/`.
 
-## Résultat de l'inventaire
+## Inventaire du catalogue réellement assemblé par l'application
 
-- Recettes dans le catalogue : **1625**
-- Images locales présentes dans le dépôt : **12**
-- Images externes Pexels à remplacer : **0**
-- Images externes Unsplash à remplacer : **0**
+- Recettes du catalogue principal : **1625**
+- Fiches PDF supplémentaires non fusionnées avec un titre existant : **42**
+- Recettes tendances et fêtes ajoutées par les modules TypeScript : **25**
+- **Total des recettes assemblées : 1692**
+- Associations d'images trouvées dans le code : **1222**
+- Photos WebP locales générées déjà présentes : **68**
+- Images externes Pexels à remplacer : **1031**
+- Images externes Unsplash à remplacer : **67**
 - Images externes Pixabay à remplacer : **0**
-- Autres références externes à contrôler : **644**
-- Recettes sans image associée : **969**
+- Recettes sans photo associée : **526**
+- Identifiants en double dans l'assemblage simulé : **0**
 
-**Règle de destination :** aucune image externe ne doit subsister dans l'application finale. Les images locales déjà générées sont conservées et ne doivent pas être régénérées.
+## Décision de production
 
-## Actions immédiates
+1. Conserver les **68 photos générées locales** déjà dans le dépôt.
+2. Remplacer toutes les images externes (Pexels, Unsplash, Pixabay) par des créations originales Cloudflare.
+3. Créer une photo pour chaque recette sans image associée.
+4. Procéder par lots de 10 maximum, avec des mises en scène distinctes et adaptées aux ingrédients.
+5. Montrer chaque planche avec le nom du plat et attendre la validation avant intégration au catalogue.
+6. À la fin, vérifier qu'aucune URL d'image externe ne reste dans les associations actives.
 
-1. Conserver les 12 images locales déjà présentes.
-2. Corriger les crédits des images locales qui portent encore une ancienne URL/crédit Pexels ou Unsplash, sans toucher au fichier image.
-3. Remplacer les images externes par des créations originales, par lots de 10 maximum, avec contrôle visuel avant intégration.
-4. Créer les images manquantes, toujours à partir des ingrédients réels de chaque recette.
-5. Contrôler à la fin qu'aucune URL d'image Pexels, Unsplash ou Pixabay ne subsiste.
+## Photos retrouvées transmises par l'utilisatrice le 3 décembre au matin
 
-## Précision sur le périmètre
+Le document de 7 pages contenait 12 visuels. Trois nouveaux visuels avaient été identifiés : **fiche 213 — brandade morue/cabillaud**, **wrap chèvre chaud-miel**, **poulet façon blanquette aux champignons et carottes**. Les autres correspondent principalement à des photos déjà conservées dans les lots 223–230 et 239–248. Le ZIP de récupération créé précédemment n'est pas présent parmi les fichiers accessibles dans cette session : ces trois nouvelles images restent donc à réimporter depuis l'archive avant leur intégration, sans les régénérer.
 
-Cet inventaire porte sur les **1 625 recettes du catalogue complet**, et pas uniquement sur les 288 premières fiches du chantier photo. Les lignes du CSV donnent le statut individuel de chaque recette.
+## Lot 279–288
 
-Les photos 279–288 ont été générées dans un lot de contrôle séparé le 3 décembre. Elles ne sont pas ajoutées au catalogue et restent en attente de validation ; elles ne sont donc pas comptées parmi les 12 images locales déjà intégrées.
+Les 10 photos de sauces 279–288 ont bien été générées le 3 décembre et sont conservées dans leur artefact de contrôle. Elles ne sont pas intégrées au catalogue et restent en attente de validation. Elles ne sont donc pas comptées parmi les photos locales déjà présentes.
 
+Le détail recette par recette est dans le CSV associé.
