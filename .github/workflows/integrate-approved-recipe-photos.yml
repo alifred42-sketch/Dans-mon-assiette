@@ -5,7 +5,6 @@ on:
       - travail-cuisine-chic-ouf-design
     paths:
       - .github/workflows/integrate-approved-recipe-photos.yml
-      - lib/carnet.ts
       - public/recipe-images/**
 permissions:
   contents: write
@@ -69,6 +68,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add lib/carnet.ts public/recipe-images/r-b6bee72546.webp public/recipe-images/r-027c5f4f20.webp public/recipe-images/r-6f3fa27bf5.webp public/recipe-images/r-eec2386df3.webp public/recipe-images/r-191ad7474a.webp public/recipe-images/r-103073cf0c.webp public/recipe-images/r-c9d038ac38.webp public/recipe-images/r-286a260f09.webp public/recipe-images/r-c1ed1606a4.webp public/recipe-images/r-b03b260268.webp
+          if git diff --cached --quiet; then
+            echo "Les 10 photos validées sont déjà intégrées : aucune modification à publier."
+            exit 0
+          fi
           git commit -m "Intégrer les 10 photos recettes validées [photos-integrated]"
           git push origin travail-cuisine-chic-ouf-design
 
