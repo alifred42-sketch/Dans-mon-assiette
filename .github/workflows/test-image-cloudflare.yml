@@ -1066,6 +1066,47 @@ jobs:
                       "SAUCE CURRY DOUX LÉGÈRE : uniquement une sauce cuite crémeuse et nappante, jaune curry doré, couleur bien lisible et uniforme, à base de crème légère et curry doux. La sauce doit être lisse, sans œuf, sans croûte gratinée, sans poudre sèche déposée en tas au centre. Montrer une cuillère qui soulève un ruban de sauce pour révéler sa texture. Aucun poulet, aucun riz, aucun légume.",
                       "DÉCOR DISTINCT 278 : sauce dans une petite saucière en grès violet aubergine, sur une surface en pierre gris ardoise, avec un tissu à motifs graphiques vert anis et crème et une petite cuillère en inox. Vue plongeante décentrée, lumière douce mais contrastée. Pas de bois clair, pas de bol blanc, pas de citron."
                   ],
+
+                  "r-c10747f72a": [
+                      "SAUCE BOLOGNAISE LÉGÈRE : montrer uniquement une sauce bolognaise maison cuite, rouge tomate profonde, épaisse et brillante, avec de très petits dés de carotte et d'oignon fondus et de minuscules morceaux de bœuf haché bien intégrés. La sauce doit être généreuse et homogène, sans pâtes ni plat complet.",
+                      "MISE EN SCÈNE 279 : sauce dans une petite cocotte individuelle en terre cuite rouge brique, posée sur une planche d'ardoise gris anthracite. Une cuillère en inox brossé repose à gauche avec un peu de sauce. Quelques feuilles de basilic et une fine rondelle de carotte à l'extérieur seulement. Vue trois-quarts, lumière chaude latérale. Aucun bol blanc, aucun citron, aucun torchon beige."
+                  ],
+                  "r-8f0b77a830": [
+                      "SAUCE CARBONARA LÉGÈRE : uniquement une sauce carbonara crémeuse ivoire-jaune, brillante et nappante, avec de petits éclats de parmesan et de très fins morceaux de bacon ou volaille fumée clairement visibles. Montrer la sauce seule, sans pâtes, sans œuf entier posé dessus et sans plat cuisiné.",
+                      "MISE EN SCÈNE 280 : présenter dans une saucière basse en céramique noire mate à bec court, sur une nappe en lin gris perle et un plateau en marbre vert profond. Une petite râpe à parmesan en inox est placée en haut à gauche et quelques grains de poivre noir près du bord. Vue plongeante oblique, lumière douce contrastée. Pas de bois, pas de bol blanc, pas de citron."
+                  ],
+                  "r-5d0275bd29": [
+                      "SAUCE BLANQUETTE LÉGÈRE : uniquement une sauce chaude ivoire très claire, veloutée et nappante, avec de fines lamelles de champignons de Paris bien visibles et quelques points de poivre et de muscade. Texture lisse, riche et brillante ; aucun morceau de viande, aucune volaille, aucun riz ni légume entier.",
+                      "MISE EN SCÈNE 281 : sauce dans une petite saucière en porcelaine bleu-gris à forme allongée, posée sur une surface en pierre calcaire beige rosé. Une cuillère en bois d'olivier est placée en diagonale à droite et deux fines lamelles de champignon frais sont posées loin du récipient. Vue trois-quarts, lumière naturelle fraîche. Aucun tissu rayé, aucun récipient terracotta, aucun citron."
+                  ],
+                  "r-0f052d9c9b": [
+                      "SAUCE WRAP POULET MÉDITERRANÉENNE : uniquement une sauce froide épaisse au yaourt grec, blanc crème, parsemée de petits éclats rouges de tomates séchées, d'origan séché et de très fines traces d'ail. La texture doit être onctueuse et le rouge des tomates séchées nettement identifiable. Pas de wrap, pas de poulet, pas de salade.",
+                      "MISE EN SCÈNE 282 : petite coupelle ovale en céramique turquoise, sur un tissu méditerranéen à rayures terracotta et écru posé sur une table en noyer moyen. Quelques petits morceaux de tomate séchée et une pincée d'origan sont disposés à l'extérieur, avec une petite cuillère dorée. Vue du dessus légèrement décentrée, lumière estivale vive. Aucun marbre blanc, aucun bol rond blanc, aucun citron."
+                  ],
+                  "r-66e7b3d12b": [
+                      "SAUCE WRAP MEXICAINE ÉPICÉE : uniquement une sauce froide onctueuse rose-orangé / rouge brique clair, mélange visible de tomate et fromage blanc, avec de minuscules dés de poivron rouge et des points d'épices mexicaines. La teinte doit être chaleureuse et reconnaissable, légèrement relevée mais pas brun foncé. Aucun wrap, aucune viande, aucun plat complet.",
+                      "MISE EN SCÈNE 283 : sauce dans un petit bol en pierre volcanique noire à bord irrégulier, posé sur un carreau de céramique terracotta. Ajouter quelques dés de poivron rouge et trois flocons de piment à l'extérieur, ainsi qu'une petite cuillère en cuivre. Vue trois-quarts rapprochée, lumière chaude. Pas de nappe beige, pas de vaisselle blanche, pas de citron."
+                  ],
+                  "r-3377862991": [
+                      "SAUCE WRAP SAUMON CITRON-ANETH : uniquement une sauce froide blanche au skyr, épaisse et fraîche, avec une grande quantité d'aneth finement ciselée bien visible, des zestes jaunes de citron et quelques baies roses concassées. Le vert de l'aneth et le zeste doivent être distincts dans la sauce. Aucun saumon, aucun wrap, aucun pain.",
+                      "MISE EN SCÈNE 284 : présenter dans un petit bol en verre transparent à facettes, posé sur une ardoise bleu-gris. Un linge bleu marine plié en diagonale, une petite branche d'aneth et un zeste de citron torsadé à l'extérieur. Petite cuillère en acier. Vue plongeante, lumière fraîche et lumineuse. Aucun bois foncé, aucune nappe terracotta, aucun ramequin blanc."
+                  ],
+                  "r-b0d7f88c40": [
+                      "SAUCE BURGER LÉGÈRE : uniquement une sauce burger crémeuse rose saumon pâle, à base de fromage blanc et ketchup, avec de petits morceaux de cornichons nettement visibles, une nuance de moutarde et de paprika. Texture lisse mais ponctuée de cornichons. Pas de burger, pas de frites, pas de pain.",
+                      "MISE EN SCÈNE 285 : sauce dans une petite coupelle jaune moutarde brillante, posée sur un plateau en métal gris brossé et une nappe denim bleu nuit. Deux fines rondelles de cornichon et une petite trace de ketchup sont placées au bord du plateau. Cuillère courte en inox à gauche. Vue trois-quarts, lumière de bistrot chaleureuse. Aucun bol noir, aucun bois clair, aucun citron."
+                  ],
+                  "r-ffab58c92c": [
+                      "SAUCE BURGER FAÇON BIG MAC LÉGÈRE : uniquement une sauce crémeuse jaune pâle tirant légèrement vers l'abricot, avec des petits morceaux de relish ou cornichons, des points de paprika et une texture épaisse et brillante. La moutarde douce doit être perceptible par la couleur, sans devenir une sauce jaune vif. Aucun burger, aucune salade, aucune frite.",
+                      "MISE EN SCÈNE 286 : sauce dans un petit pot en céramique vert sauge à ouverture large, posé sur une nappe à carreaux rouge brique et crème, avec un petit couteau à tartiner vintage et trois mini dés de cornichon près du bord inférieur. Vue du dessus, ambiance diner rétro chic. Pas de métal gris, pas de coupelle jaune, pas de citron."
+                  ],
+                  "r-0a4deb6e49": [
+                      "SAUCE SALADE MOUTARDE & MIEL LÉGÈRE : uniquement une vinaigrette fluide, brillante et dorée, jaune ambré avec une nuance miel, dans laquelle on distingue une petite quantité de moutarde de Dijon ou à l'ancienne. Montrer un filet de vinaigrette qui coule d'une petite cuillère, texture liquide et homogène, pas une crème épaisse. Aucun bol de salade, aucun légume, aucun plat.",
+                      "MISE EN SCÈNE 287 : vinaigrette dans une mini bouteille verseuse en verre ambré transparent, sur une surface en terrazzo crème et brun. Une petite cuillère en laiton, une goutte de miel et quelques graines de moutarde sont disposées à droite. Linge en coton vert olive au fond. Vue trois-quarts latérale, lumière dorée. Aucun tissu à carreaux, aucun récipient vert, aucun citron."
+                  ],
+                  "r-81a47c2b6e": [
+                      "SAUCE NIÇOISE LÉGÈRE : uniquement une vinaigrette niçoise fluide à base d'huile d'olive et vinaigre rouge, avec de très petits morceaux d'anchois fondus, de fines traces d'ail et des feuilles de basilic ciselées. La sauce doit être dorée-verte, légèrement translucide et brillante, avec quelques points d'herbes visibles. Pas de salade niçoise, pas de tomate, pas d'œuf, pas de thon.",
+                      "MISE EN SCÈNE 288 : vinaigrette dans une petite coupelle artisanale en céramique bleu cobalt, posée sur un tissu provençal lavande et blanc cassé et une table en pierre sable. Une petite fourchette à vinaigrette en argent, une feuille de basilic et un minuscule filet d'anchois à l'extérieur. Vue plongeante oblique, lumière méditerranéenne claire. Aucun verre ambré, aucun plateau métallique, aucun citron."
+                  ],
               }
               if rid in retakes:
                   prompt = retakes[rid]
