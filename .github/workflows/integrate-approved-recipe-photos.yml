@@ -50,11 +50,18 @@ jobs:
             "r-c1ed1606a4", "r-b03b260268"
           ]
           for rid in ids:
-            pattern = r'(^\s*"' + re.escape(rid) + r'"\s*:\s*\{\s*image:\s*)"[^"]+"'.replace("\\", "\")
-            s, n = re.subn(pattern, lambda m: m.group(1) + '"/recipe-images/' + rid + '.webp"', s, count=1, flags=re.M)
-            if n != 1:
-              raise SystemExit(f"Impossible de mettre à jour l'association image de {rid} (matches={n})")
-          p.write_text(s, encoding="utf-8")
+          for rid in ids:
+            matches = [idx for idx, line in enumerate(s.splitlines()) if line.lstrip().startswith('"' + rid + '"') and "image:" in line]
+            if len(matches) != 1:
+              raise SystemExit(f"Impossible de trouver une association unique pour {rid} (matches={len(matches)})")
+            lines = s.splitlines()
+            idx = matches[0]
+            before, rest = lines[idx].split("image:", 1)
+            _, comma, tail = rest.partition(",")
+            if not comma:
+              raise SystemExit(f"Format inattendu pour {rid}")
+            lines[idx] = before + 'image: "/recipe-images/' + rid + '.webp",' + tail
+            s = "\n".join(lines) + "\n"
           PY
       - name: Vérifier et publier
         run: |
