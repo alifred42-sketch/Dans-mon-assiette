@@ -50,7 +50,6 @@ jobs:
             "r-c1ed1606a4", "r-b03b260268"
           ]
           for rid in ids:
-          for rid in ids:
             matches = [idx for idx, line in enumerate(s.splitlines()) if line.lstrip().startswith('"' + rid + '"') and "image:" in line]
             if len(matches) != 1:
               raise SystemExit(f"Impossible de trouver une association unique pour {rid} (matches={len(matches)})")
