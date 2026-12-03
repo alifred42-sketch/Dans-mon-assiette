@@ -55,35 +55,56 @@ jobs:
         run: npm run audit:weekly-plan
       - name: Auditer les menus réellement générés par weekPlan (lecture seule)
         run: npm run audit:generated-plan
-      - name: Récupérer les photos Cloudflare validées (lots 219 à 278)
+      - name: Intégrer les 10 nouvelles photos validées
         if: github.ref == 'refs/heads/travail-cuisine-chic-ouf-design'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p public/recipe-images
-          for run_id in \
-            46381077043 46382599376 46383392071 \
-            46384258932 46385271005 46385770373 46386741085 46446113000 \
-            46655341707 46657688798 46663127743 \
-            46664645568 46688973737 46692219856 \
-            46837304331 46838812340 46839431121 \
-            46839835218 46841042167; do
-            target="/tmp/recipe-photos-$run_id"
-            mkdir -p "$target"
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name lot-photos-cuisine-chic-ouf --dir "$target"
-            if [ -d "$target/generated-batch" ]; then
-              find "$target/generated-batch" -maxdepth 1 -type f -name '*.webp' -exec cp -f {} public/recipe-images/ \;
-            fi
+          # Les 58 photos précédentes sont déjà suivies dans public/recipe-images.
+          # On ajoute uniquement les 10 nouveaux visuels approuvés.
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/15706615138/zip" -o batch.zip
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/15707296613/zip" -o burger.zip
+          mkdir -p /tmp/batch /tmp/burger public/recipe-images
+          unzip -q batch.zip -d /tmp/batch
+          unzip -q burger.zip -d /tmp/burger
+          for id in r-b6bee72546 r-027c5f4f20 r-6f3fa27bf5 r-eec2386df3 r-191ad7474a r-103073cf0c r-c9d038ac38 r-286a260f09 r-c1ed1606a4; do
+            test -s "/tmp/batch/generated-batch/$id.webp"
+            cp "/tmp/batch/generated-batch/$id.webp" "public/recipe-images/$id.webp"
           done
-          # Les photos 271 et 273 ont été refusées et restent à refaire.
-          rm -f public/recipe-images/r-a4f8af9be1.webp public/recipe-images/r-8cfb8fe28b.webp
-          test "$(find public/recipe-images -maxdepth 1 -name '*.webp' | wc -l)" -eq 58
+          test -s /tmp/burger/generated-batch/r-b03b260268.webp
+          cp /tmp/burger/generated-batch/r-b03b260268.webp public/recipe-images/r-b03b260268.webp
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("lib/carnet.ts")
+          s = p.read_text(encoding="utf-8")
+          ids = [
+            "r-b6bee72546", "r-027c5f4f20", "r-6f3fa27bf5", "r-eec2386df3",
+            "r-191ad7474a", "r-103073cf0c", "r-c9d038ac38", "r-286a260f09",
+            "r-c1ed1606a4", "r-b03b260268"
+          ]
+          for rid in ids:
+            lines = s.splitlines()
+            matches = [i for i, line in enumerate(lines) if line.lstrip().startswith('"' + rid + '"') and "image:" in line]
+            if len(matches) != 1:
+              raise SystemExit(f"Association introuvable ou non unique pour {rid}: {len(matches)}")
+            i = matches[0]
+            before, rest = lines[i].split("image:", 1)
+            _, comma, tail = rest.partition(",")
+            if not comma:
+              raise SystemExit(f"Format inattendu pour {rid}")
+            lines[i] = before + 'image: "/recipe-images/' + rid + '.webp",' + tail
+            s = "\n".join(lines) + "\n"
+          p.write_text(s, encoding="utf-8")
+          PY
+          test "$(find public/recipe-images -maxdepth 1 -type f -name '*.webp' | wc -l)" -eq 68
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/recipe-images
+          git add lib/carnet.ts public/recipe-images
           if ! git diff --cached --quiet; then
-            git commit -m "Ajouter les photos de recettes générées et validées"
+            git commit -m "Intégrer les 10 photos recettes validées"
             git push origin "$GITHUB_REF_NAME"
           fi
       - run: npm run build
