@@ -2,37 +2,39 @@
 
 Dépôt : `alifred42-sketch/Dans-mon-assiette`  
 Branche : `travail-cuisine-chic-ouf-design` (aucune modification de `main`)  
-Sources contrôlées : `data/carnet.json`, les 5 fichiers de recettes PDF, les recettes tendances et les 3 modules de fêtes, `lib/carnet.ts`, `public/recipe-images/`.
+Sources contrôlées : catalogue principal, fichiers PDF ajoutés, modules tendances/fêtes, `lib/carnet.ts` et dossier `public/recipe-images/`.
 
-## Inventaire du catalogue réellement assemblé par l'application
+## Inventaire de l'application assemblée
 
-- Recettes du catalogue principal : **1625**
-- Fiches PDF supplémentaires non fusionnées avec un titre existant : **42**
+- Recettes du catalogue principal : **1 625**
+- Fiches PDF supplémentaires non fusionnées avec une recette existante : **42**
 - Recettes tendances et fêtes ajoutées par les modules TypeScript : **25**
-- **Total des recettes assemblées : 1692**
-- Associations d'images trouvées dans le code : **1222**
-- Photos WebP locales générées déjà présentes : **68**
-- Images externes Pexels à remplacer : **1031**
-- Images externes Unsplash à remplacer : **67**
-- Images externes Pixabay à remplacer : **0**
+- **Total réellement assemblé par l'application : 1 692 recettes**
+- Lignes d'images déclarées dans le code : **1 222**
+- Parmi elles, 56 sont remplacées par une photo générée plus récente dans le second bloc de surcharge. Le nombre d'associations actives uniques est donc **1 166**.
+- Photos générées locales déjà présentes : **68**
+- Images externes Pexels encore actives : **1 031**
+- Images externes Unsplash encore actives : **67**
+- **Total d'images externes à remplacer : 1 098**
 - Recettes sans photo associée : **526**
-- Identifiants en double dans l'assemblage simulé : **0**
 
-## Décision de production
+Le CSV associé détaille les 1 692 recettes, leur identifiant, leur source et leur état photo.
 
-1. Conserver les **68 photos générées locales** déjà dans le dépôt.
-2. Remplacer toutes les images externes (Pexels, Unsplash, Pixabay) par des créations originales Cloudflare.
-3. Créer une photo pour chaque recette sans image associée.
-4. Procéder par lots de 10 maximum, avec des mises en scène distinctes et adaptées aux ingrédients.
-5. Montrer chaque planche avec le nom du plat et attendre la validation avant intégration au catalogue.
-6. À la fin, vérifier qu'aucune URL d'image externe ne reste dans les associations actives.
+## Travail déjà sécurisé
 
-## Photos retrouvées transmises par l'utilisatrice le 3 décembre au matin
+- Les **68 créations locales** sont conservées.
+- Les 10 premières photos générées et intégrées avaient encore d'anciens crédits Pexels/Unsplash dans les métadonnées. Ces crédits ont été corrigés dans `lib/carnet.ts` : elles sont désormais indiquées comme créations Cloudflare.
+- Les 56 anciennes références externes remplacées par le bloc `generatedRecipeImages` ne sont pas comptées comme images externes actives.
+- Aucun changement n'a été poussé sur `main`.
 
-Le document de 7 pages contenait 12 visuels. Trois nouveaux visuels avaient été identifiés : **fiche 213 — brandade morue/cabillaud**, **wrap chèvre chaud-miel**, **poulet façon blanquette aux champignons et carottes**. Les autres correspondent principalement à des photos déjà conservées dans les lots 223–230 et 239–248. Le ZIP de récupération créé précédemment n'est pas présent parmi les fichiers accessibles dans cette session : ces trois nouvelles images restent donc à réimporter depuis l'archive avant leur intégration, sans les régénérer.
+## Photos transmises par l'utilisatrice le 3 décembre au matin
+
+Le document de 7 pages contenait 12 visuels. Trois nouvelles images avaient été identifiées : **fiche 213 — brandade morue/cabillaud**, **wrap chèvre chaud-miel**, **poulet façon blanquette aux champignons et carottes**. Les autres correspondent principalement à des photos déjà conservées dans les lots 223–230 et 239–248. Le ZIP de récupération créé précédemment n'est pas présent parmi les fichiers accessibles dans cette session : ces trois nouvelles images restent à réimporter depuis l'archive avant leur intégration, sans les régénérer.
 
 ## Lot 279–288
 
-Les 10 photos de sauces 279–288 ont bien été générées le 3 décembre et sont conservées dans leur artefact de contrôle. Elles ne sont pas intégrées au catalogue et restent en attente de validation. Elles ne sont donc pas comptées parmi les photos locales déjà présentes.
+Les 10 photos de sauces 279–288 ont été générées le 3 décembre et sont conservées dans leur artefact de contrôle. Elles ne sont pas intégrées au catalogue et restent en attente de validation.
 
-Le détail recette par recette est dans le CSV associé.
+## Règle de production
+
+Remplacer les images externes et créer celles qui manquent par lots de 10 maximum. Chaque photo doit respecter la recette réelle et avoir sa propre mise en scène, avec validation visuelle avant intégration. L'objectif final est qu'aucune photo Pexels, Unsplash ou autre banque externe ne reste dans l'application.
