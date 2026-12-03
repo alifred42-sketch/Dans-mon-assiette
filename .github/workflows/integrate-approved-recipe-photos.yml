@@ -50,7 +50,7 @@ jobs:
             "r-c1ed1606a4", "r-b03b260268"
           ]
           for rid in ids:
-            pattern = r'(^\\s*"' + re.escape(rid) + r'"\\s*:\\s*\\{\\s*image:\\s*)"[^"]+"'
+            pattern = r'(^\s*"' + re.escape(rid) + r'"\s*:\s*\{\s*image:\s*)"[^"]+"'.replace("\\", "\")
             s, n = re.subn(pattern, lambda m: m.group(1) + '"/recipe-images/' + rid + '.webp"', s, count=1, flags=re.M)
             if n != 1:
               raise SystemExit(f"Impossible de mettre à jour l'association image de {rid} (matches={n})")
