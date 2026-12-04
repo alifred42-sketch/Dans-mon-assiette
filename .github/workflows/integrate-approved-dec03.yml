@@ -1,4 +1,4 @@
-name: Integrer les 4 photos validees du 3 decembre
+name: Integrer les 4 photos validees du 3 decembre - relance
 on:
   push:
     branches:
