@@ -4,7 +4,7 @@ on:
     branches:
       - travail-cuisine-chic-ouf-design
     paths:
-      - .github/workflows/integrate-approved-dec03.yml
+      - trigger.txt
 permissions:
   contents: write
   actions: read
