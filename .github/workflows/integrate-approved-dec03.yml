@@ -33,17 +33,23 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
           ids = ["r-8ab1afdf0b", "r-99ffb7882d", "r-3473de6e68", "r-b872bd60fe"]
           p = Path("lib/carnet.ts")
           lines = p.read_text(encoding="utf-8").splitlines()
           for rid in ids:
-              matches = [i for i, line in enumerate(lines) if re.search(r'"' + re.escape(rid) + r'"\\s*:', line) and '"image"' in line]
+              matches = [i for i, line in enumerate(lines) if rid in line and '"image"' in line]
               if len(matches) != 1:
                   raise SystemExit(f"Association non unique pour {rid}: {len(matches)}")
               i = matches[0]
-              lines[i] = re.sub(r'("image"\\s*:\\s*")[^"]*(")', lambda m: m.group(1) + '/recipe-images/' + rid + '.webp' + m.group(2), lines[i], count=1)
-          p.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+              line = lines[i]
+              start = line.find('"image"')
+              colon = line.find(':', start)
+              q1 = line.find('"', colon + 1)
+              q2 = line.find('"', q1 + 1)
+              if min(start, colon, q1, q2) < 0:
+                  raise SystemExit(f"Champ image illisible pour {rid}")
+              lines[i] = line[:q1+1] + '/recipe-images/' + rid + '.webp' + line[q2:]
+          p.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
       - name: Verifier et publier
         run: |
@@ -53,8 +59,8 @@ jobs:
           ids = ["r-8ab1afdf0b", "r-99ffb7882d", "r-3473de6e68", "r-b872bd60fe"]
           source = Path("lib/carnet.ts").read_text(encoding="utf-8")
           for rid in ids:
-              assert Path("public/recipe-images/" + rid + ".webp").is_file()
-              assert ("/recipe-images/" + rid + ".webp") in source
+              assert Path("public/recipe-images/" + rid + ".webp").is_file(), rid
+              assert ('"' + rid + '": {"image":"/recipe-images/' + rid + '.webp"') in source, rid
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
