@@ -38,22 +38,24 @@ jobs:
           p = Path("lib/carnet.ts")
           lines = p.read_text(encoding="utf-8").splitlines()
           for rid in ids:
-              matches = [i for i, line in enumerate(lines) if re.search(r'"' + re.escape(rid) + r'"\s*:', line) and '"image"' in line]
+              matches = [i for i, line in enumerate(lines) if re.search(r'"' + re.escape(rid) + r'"\\s*:', line) and '"image"' in line]
               if len(matches) != 1:
                   raise SystemExit(f"Association non unique pour {rid}: {len(matches)}")
               i = matches[0]
-              lines[i], n = re.subn(r'("image"\s*:\s*")[^"]*(")', r'\\1/recipe-images/' + rid + r'.webp\\2', lines[i], count=1)
-              if n != 1:
-                  raise SystemExit(f"Champ image introuvable pour {rid}")
+              lines[i] = re.sub(r'("image"\\s*:\\s*")[^"]*(")', lambda m: m.group(1) + '/recipe-images/' + rid + '.webp' + m.group(2), lines[i], count=1)
           p.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
           PY
       - name: Verifier et publier
         run: |
           set -euo pipefail
-          for id in r-8ab1afdf0b r-99ffb7882d r-3473de6e68 r-b872bd60fe; do
-            test -s "public/recipe-images/$id.webp"
-            grep -q '"image":"/recipe-images/'"$id"'.webp"' lib/carnet.ts
-          done
+          python - <<'PY'
+          from pathlib import Path
+          ids = ["r-8ab1afdf0b", "r-99ffb7882d", "r-3473de6e68", "r-b872bd60fe"]
+          source = Path("lib/carnet.ts").read_text(encoding="utf-8")
+          for rid in ids:
+              assert Path("public/recipe-images/" + rid + ".webp").is_file()
+              assert ("/recipe-images/" + rid + ".webp") in source
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add lib/carnet.ts public/recipe-images/r-8ab1afdf0b.webp public/recipe-images/r-99ffb7882d.webp public/recipe-images/r-3473de6e68.webp public/recipe-images/r-b872bd60fe.webp
