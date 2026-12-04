@@ -40,7 +40,7 @@ jobs:
           source = p.read_text(encoding="utf-8")
           marker = "const generatedRecipeImages:"
           start = source.index(marker)
-          end = source.index("\\n};", start)
+          end = source.index("\n};", start)
           entries = [
               ("r-8ab1afdf0b", "Parmentier de poulet"),
               ("r-99ffb7882d", "Soupe asiatique légère"),
@@ -54,7 +54,7 @@ jobs:
                   continue
               image = '${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/recipe-images/' + rid + '.webp'
               line = '  "' + rid + '": { image: `' + image + '`, imageAlt: "' + title + '", imageSourceUrl: "https://github.com/alifred42-sketch/Dans-mon-assiette", imageCredit: "Photo générée avec Cloudflare Workers AI" },'
-              block += "\\n" + line
+              block += "\n" + line
               assert Path("public/recipe-images/" + rid + ".webp").is_file()
           source = source[:start] + block + source[end:]
           p.write_text(source, encoding="utf-8")
