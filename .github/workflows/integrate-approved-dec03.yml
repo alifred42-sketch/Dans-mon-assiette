@@ -55,4 +55,30 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add lib/carnet.ts public/recipe-images/*.webp
           git commit -m "Integrer les 5 photos recettes validees [photos-integrated]"
+          git push origin travail-cuisine-chic-ouf-design          python - <<'PY'
+          from pathlib import Path
+          ids = ["r-8ab1afdf0b", "r-99ffb7882d", "r-3473de6e68", "r-b872bd60fe", "r-a88f4d7c31"]
+          p = Path("lib/carnet.ts")
+          lines = p.read_text(encoding="utf-8").splitlines()
+          for rid in ids:
+              matches = [i for i, line in enumerate(lines) if '"' + rid + '":' in line]
+              if len(matches) != 1:
+                  raise SystemExit(f"Association non unique pour {rid}: {len(matches)}")
+              i = matches[0]
+              line = lines[i]
+              start = line.find("{")
+              end = line.rfind("}")
+              if start < 0 or end < start:
+                  raise SystemExit(f"Entree illisible pour {rid}")
+              lines[i] = line[:start] + '{"image":"/recipe-images/' + rid + '.webp","imageAlt":"Photo de recette validée"}' + line[end+1:]
+              assert Path("public/recipe-images/" + rid + ".webp").is_file()
+          p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+      - name: Verifier et publier
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib/carnet.ts public/recipe-images/*.webp
+          git commit -m "Integrer les 5 photos recettes validees [photos-integrated]"
           git push origin travail-cuisine-chic-ouf-design
