@@ -35,11 +35,7 @@ jobs:
           set -euo pipefail
           ARCHIVE_ID=16065835098
           mkdir -p /tmp/lot229 public/recipe-images
-          curl --fail --location --silent --show-error \\
-            -H "Authorization: Bearer $GH_TOKEN" \\
-            -H "Accept: application/vnd.github+json" \\
-            "https://api.github.com/repos/alifred42-sketch/Dans-mon-assiette/actions/artifacts/$ARCHIVE_ID/zip" \\
-            -o /tmp/lot229.zip
+          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/alifred42-sketch/Dans-mon-assiette/actions/artifacts/$ARCHIVE_ID/zip" -o /tmp/lot229.zip
           unzip -q /tmp/lot229.zip -d /tmp/lot229
           ids=(
             r-ceea7b5051 r-e99302c7e8 r-1aceae48da r-8cb821d384 r-f1341c9e59
