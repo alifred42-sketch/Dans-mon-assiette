@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: read
 
 jobs:
   generate-recipe-batch:
@@ -25,6 +26,52 @@ jobs:
     steps:
       - name: Récupérer le projet
         uses: actions/checkout@v4
+
+      - name: Restaurer les 39 photos validées depuis le lot 229 (sans génération)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE_ID=16065835098
+          mkdir -p /tmp/lot229 public/recipe-images
+          curl --fail --location --silent --show-error \\
+            -H "Authorization: Bearer $GH_TOKEN" \\
+            -H "Accept: application/vnd.github+json" \\
+            "https://api.github.com/repos/alifred42-sketch/Dans-mon-assiette/actions/artifacts/$ARCHIVE_ID/zip" \\
+            -o /tmp/lot229.zip
+          unzip -q /tmp/lot229.zip -d /tmp/lot229
+          ids=(
+            r-ceea7b5051 r-e99302c7e8 r-1aceae48da r-8cb821d384 r-f1341c9e59
+            r-ea69524e92 r-4261d5727b r-4386e60c58 r-0a588fec75 r-4694f50d4c
+            r-b2c728a846 r-8cff60f4c8 r-4231745fd3 r-40af79300d r-3ff1d4abc1
+            r-a50c1dc350 r-a619df7801 r-8bb158a3a6 r-dceb04ad1c r-d3bd7726ab
+            r-0a2e578f74 r-8ab1afdf0b r-b20d266658 r-c450588386 r-7f48b55eec
+            r-2815a69a28 r-7b8723ca0e r-9e331c3da5 r-c886bf140e r-1fe9ba7717
+            r-1c67d35523 r-d22e0918ca r-ef75c2304d r-ca3320f5ec r-8b97b45460
+            r-c2861ee706 r-65f878753c r-3822ce960b r-854b6e3c3d
+          )
+          copied=0
+          for id in "${ids[@]}"; do
+            src="/tmp/lot229/generated-batch/$id.webp"
+            test -s "$src" || { echo "Fichier absent de l'archive : $id"; exit 1; }
+            if [ -e "public/recipe-images/$id.webp" ]; then
+              echo "Déjà présent, conservé : $id"
+            else
+              cp "$src" "public/recipe-images/$id.webp"
+              copied=$((copied+1))
+            fi
+          done
+          echo "Photos restaurées depuis le lot 229 : $copied / ${#ids[@]}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/recipe-images
+          if ! git diff --cached --quiet; then
+            git commit -m "Restaurer les 39 photos validées du lot 229"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          else
+            echo "Les photos du lot 229 sont déjà présentes."
+          fi
 
       - name: Installer les outils image
         run: python -m pip install --quiet Pillow
@@ -1298,7 +1345,7 @@ jobs:
               )
               made.append({"id": rid, "name": item["name"], "file": str(path), "kb": round(path.stat().st_size / 1024, 1)})
               print(f"OK : {path} — {path.stat().st_size / 1024:.1f} Ko")
-              time.sleep(2)
+              time.sleep(3)
 
           Path("batch-result.json").write_text(json.dumps({
               "requested": len(manifest), "generated": made,
