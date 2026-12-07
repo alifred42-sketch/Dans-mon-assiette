@@ -1,10 +1,6 @@
 name: Integrer les photos validees dans Cuisine Chic Ouf
 on:
-  push:
-    branches:
-      - travail-cuisine-chic-ouf-design
-    paths:
-      - trigger.txt
+  workflow_dispatch:
 permissions:
   contents: write
   actions: read
