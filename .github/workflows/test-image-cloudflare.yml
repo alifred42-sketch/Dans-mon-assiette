@@ -11,12 +11,12 @@ concurrency:
   group: cuisine-chic-ouf-photo-batch
   cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   generate-recipe-batch:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 360
     env:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -58,8 +58,8 @@ jobs:
               raise SystemExit(0)
           if trigger_text.lower().startswith("ids:"):
               requested_ids = [x.strip() for x in trigger_text[4:].split(",") if x.strip()]
-              if not requested_ids or len(requested_ids) > 10:
-                  raise SystemExit("Lot par identifiants refusé : indique 1 à 10 identifiants après ids:, séparés par des virgules.")
+              if not requested_ids or len(requested_ids) > 100:
+                  raise SystemExit("Lot par identifiants refusé : indique 1 à 100 identifiants après ids:, séparés par des virgules.")
               by_id = {str(recipe.get("id", "")).strip(): recipe for recipe in recipes if str(recipe.get("id", "")).strip()}
               missing = [rid for rid in requested_ids if rid not in by_id]
               if missing:
@@ -77,14 +77,17 @@ jobs:
               if last < first:
                   raise SystemExit("Lot refusé : le dernier numéro est inférieur au premier.")
               count = last - first + 1
-              if count > 10:
-                  raise SystemExit("Lot refusé : plafond strict de 10 recettes par lancement.")
+              if count > 100:
+                  raise SystemExit("Lot refusé : plafond strict de 100 recettes par lancement.")
+              estimated_neurons = count * 26.05
+              if estimated_neurons > 8000:
+                  raise SystemExit(f"Arrêt sécurité : estimation {estimated_neurons:.2f} neurones supérieure au plafond interne de 8 000.")
               start = first - 1
               selected = recipes[start:start + count]
               if len(selected) != count:
                   raise SystemExit(f"Lot incomplet : {count} recettes demandées, {len(selected)} disponibles.")
               print(f"Demande validée : positions {first} à {last}, soit {count} recette(s) maximum.")
-          print("Modèle : FLUX.2 Klein 4B | sortie 512x512 | estimation : 26,05 neurones par image, soit 130,25 pour 5 images.")
+          print(f"Modèle : FLUX.2 Klein 4B | sortie 512x512 | plafond : 100 photos | estimation du lot : {count * 26.05:.2f} neurones (plafond interne : 8 000).")
           out = Path("generated-batch")
           out.mkdir(exist_ok=True)
           manifest = []
@@ -1280,9 +1283,79 @@ jobs:
                   draw.text((x + 8, y + 232), entry["name"][:34], fill="black")
                   draw.text((x + 8, y + 248), f"{entry['kb']} Ko", fill="black")
               sheet.save("contact-sheet.jpg", quality=88)
+          if made:
+              from PIL import ImageFont
+              from pathlib import Path
+              W, H = 1240, 1754
+              margin, gap = 55, 34
+              cell_w = (W - 2 * margin - gap) // 2
+              cell_h = (H - 2 * margin - 2 * gap) // 3
+              try:
+                  title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 25)
+                  body_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 19)
+                  small_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
+              except OSError:
+                  title_font = body_font = small_font = ImageFont.load_default()
+              pages = []
+              for page_start in range(0, len(made), 6):
+                  page = Image.new("RGB", (W, H), "#fffdf8")
+                  d = ImageDraw.Draw(page)
+                  d.text((margin, 20), "CUISINE CHIC OUF ! — CATALOGUE DE VALIDATION", font=title_font, fill="#26352f")
+                  d.text((margin, 58), f"Lot de {len(made)} photo(s) générée(s) — page {len(pages)+1}", font=small_font, fill="#59645d")
+                  for slot, entry in enumerate(made[page_start:page_start+6]):
+                      col, row = slot % 2, slot // 2
+                      x = margin + col * (cell_w + gap)
+                      y = 100 + row * (cell_h + gap)
+                      im = Image.open(entry["file"]).convert("RGB")
+                      im.thumbnail((cell_w-18, 330), Image.Resampling.LANCZOS)
+                      ix = x + (cell_w-im.width)//2
+                      page.paste(im, (ix, y))
+                      ty = y + 340
+                      d.text((x+4, ty), entry["id"], font=small_font, fill="#53645a")
+                      d.text((x+4, ty+26), entry["name"][:62], font=title_font, fill="#202820")
+                      rec = next((r for r in manifest if r["id"] == entry["id"]), {})
+                      ing = rec.get("ingredients", [])
+                      d.text((x+4, ty+62), "Ingrédients principaux :", font=body_font, fill="#303a33")
+                      line = " • ".join(ing[:5])
+                      words = line.split()
+                      lines, current = [], ""
+                      for word in words:
+                          candidate = (current + " " + word).strip()
+                          if d.textbbox((0,0), candidate, font=small_font)[2] > cell_w-12:
+                              lines.append(current); current = word
+                          else:
+                              current = candidate
+                      if current: lines.append(current)
+                      for li, txt in enumerate(lines[:3]):
+                          d.text((x+4, ty+91+li*21), txt, font=small_font, fill="#38443c")
+                      d.line((x, y+cell_h-8, x+cell_w, y+cell_h-8), fill="#d8d5ca", width=2)
+                  pages.append(page)
+              if pages:
+                  pages[0].save("catalogue-validation.pdf", "PDF", save_all=True, append_images=pages[1:], resolution=150)
+                  print(f"Catalogue PDF créé : {len(made)} photos, {len(pages)} page(s), 6 photos par page.")
           PY
 
-      - name: Publier le lot pour contrôle visuel (sans modifier le catalogue)
+      - name: Enregistrer les photos dans a-valider sur la branche de travail
+        if: always()
+        shell: bash
+        run: |
+          if [ -d generated-batch ] && [ "$(find generated-batch -maxdepth 1 -name '*.webp' | wc -l)" -gt 0 ]; then
+            DEST="a-valider/lot-${GITHUB_RUN_NUMBER}"
+            mkdir -p "$DEST"
+            cp generated-batch/*.webp generated-batch/*.txt "$DEST/"
+            [ ! -f batch-manifest.json ] || cp batch-manifest.json "$DEST/"
+            [ ! -f batch-result.json ] || cp batch-result.json "$DEST/"
+            [ ! -f catalogue-validation.pdf ] || cp catalogue-validation.pdf "$DEST/"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$DEST"
+            git commit -m "Ajouter le lot de photos à valider (${GITHUB_RUN_NUMBER})" || echo "Aucun nouveau fichier à committer."
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Aucune photo générée : rien à enregistrer dans a-valider."
+          fi
+
+      - name: Publier le lot pour contrôle visuel
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -1292,5 +1365,6 @@ jobs:
             batch-manifest.json
             batch-result.json
             contact-sheet.jpg
+            catalogue-validation.pdf
           if-no-files-found: warn
           retention-days: 3
