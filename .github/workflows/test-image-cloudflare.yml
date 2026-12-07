@@ -1180,6 +1180,47 @@ jobs:
               }
               if rid in retakes_dec_03:
                   prompt = retakes_dec_03[rid]
+
+              # Direction artistique permanente — ajoutée APRÈS tous les prompts spécifiques
+              # pour que les règles de fidélité, de cadrage et de lumière s'appliquent à chaque recette.
+              warm_surfaces = [
+                  "dark walnut tabletop with a muted olive linen runner",
+                  "warm honey-toned oak table with a rust-red linen napkin",
+                  "natural beige limestone with a deep forest-green cloth accent",
+                  "soft charcoal slate with a terracotta textile accent",
+                  "warm veined marble with a navy linen napkin",
+                  "cream-and-caramel checked tablecloth over a rustic dining table",
+                  "natural taupe stone with a mustard linen detail",
+                  "deep chestnut wood with a muted sage-green cloth accent"
+              ]
+              tableware = [
+                  "hand-thrown terracotta ceramic plate",
+                  "artisan deep sage-green stoneware bowl",
+                  "rustic cream ceramic dish with a dark rim",
+                  "matte petrol-blue ceramic plate",
+                  "warm ochre glazed stoneware serving dish",
+                  "artisan charcoal-grey ceramic bowl",
+                  "olive-green enamel baking dish",
+                  "handmade ivory plate with an irregular rim"
+              ]
+              scene = warm_surfaces[(offset) % len(warm_surfaces)]
+              vessel = tableware[(offset * 3) % len(tableware)]
+              dish_rules = []
+              normalized_name = name.lower()
+              if any(word in normalized_name for word in ("soupe", "velouté", "veloute", "potage", "bouillon")):
+                  dish_rules.append("SOUP RULE: serve a genuinely liquid soup or broth inside a deep bowl; creamy soups must be smooth and velvety, broths visibly liquid. Show a moist surface with only listed cooked ingredients and a restrained listed-herb garnish. Never show dry vegetables, raw vegetable piles, a dry stew, or solid pieces pretending to be soup.")
+              if "burger" in normalized_name:
+                  dish_rules.append("BURGER RULE: show one fully assembled, stacked gourmet burger with the bun on top and bottom, cooked patty inside, and melted cheese only if listed. Never deconstruct it or lay the components flat.")
+              if any(word in normalized_name for word in ("gratin", "parmentier", "hachis")):
+                  dish_rules.append("BAKED GRATIN RULE: show the dish baked in an actual oven dish with a clearly visible golden-brown bubbling or toasted crust. For parmentier, the browned mashed-potato topping must be unmistakable.")
+              dish_rules.extend([
+                  "STRICT INGREDIENT FIDELITY: use only ingredients explicitly listed in this recipe. Never invent or add rice, pasta, potatoes, bread, salad, vegetables, garnish, sauces or side dishes unless they appear in the ingredient list. Do not treat optional ingredients or notes as permission to add an unlisted accompaniment.",
+                  "WARM COOKBOOK LOOK: warm directional natural side lighting, cozy golden-hour ambiance, golden-brown caramelized finish only where the cooking method calls for it, glossy rich sauce only when the recipe contains sauce, gentle natural steam for hot dishes, fresh herbs only when listed, vivid appetizing cooked textures. Never make cooked food look raw, dry, grey or undercooked.",
+                  f"UNIQUE SCENE FOR THIS RECIPE: use {scene}; serve in {vessel}. This is a rotating scene cue, not a fixed template. Vary prop placement and use zero to two small relevant props only. Do not add a decorative ramekin unless the recipe itself is a sauce or dip. Never place a default ramekin in the upper-right corner.",
+                  "CAMERA AND FRAMING: medium 45-degree elevated food-photography angle by default. The complete plate, bowl or baking dish must be fully visible, centered, with its entire rim and a border of table visible; never crop it. Use overhead flatlay only for genuinely flat dishes such as pizza, tart, crêpe or galette.",
+                  "No text, no letters, no watermark, no logo, no hands, no people, no packaging, no collage."
+              ])
+              prompt.extend(dish_rules)
               manifest.append({"id": rid, "name": name, "ingredients": ingredients, "prompt": " ".join(x for x in prompt if x)})
           Path("batch-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           if not manifest:
@@ -1312,22 +1353,30 @@ jobs:
                       page.paste(im, (ix, y))
                       ty = y + 340
                       d.text((x+4, ty), entry["id"], font=small_font, fill="#53645a")
-                      d.text((x+4, ty+26), entry["name"][:62], font=title_font, fill="#202820")
+                      def wrap_pdf_text(value, font, max_width):
+                          result, current = [], ""
+                          for word in str(value).split():
+                              candidate = (current + " " + word).strip()
+                              if current and d.textbbox((0, 0), candidate, font=font)[2] > max_width:
+                                  result.append(current)
+                                  current = word
+                              else:
+                                  current = candidate
+                          if current:
+                              result.append(current)
+                          return result
+                      title_lines = wrap_pdf_text(entry["name"], title_font, cell_w-12)[:2]
+                      title_y = ty + 25
+                      for li, title_line in enumerate(title_lines):
+                          d.text((x+4, title_y + li*30), title_line, font=title_font, fill="#202820")
                       rec = next((r for r in manifest if r["id"] == entry["id"]), {})
                       ing = rec.get("ingredients", [])
-                      d.text((x+4, ty+62), "Ingrédients principaux :", font=body_font, fill="#303a33")
+                      ingredient_y = title_y + len(title_lines)*30 + 8
+                      d.text((x+4, ingredient_y), "Ingrédients principaux :", font=body_font, fill="#303a33")
                       line = " • ".join(ing[:5])
-                      words = line.split()
-                      lines, current = [], ""
-                      for word in words:
-                          candidate = (current + " " + word).strip()
-                          if d.textbbox((0,0), candidate, font=small_font)[2] > cell_w-12:
-                              lines.append(current); current = word
-                          else:
-                              current = candidate
-                      if current: lines.append(current)
-                      for li, txt in enumerate(lines[:3]):
-                          d.text((x+4, ty+91+li*21), txt, font=small_font, fill="#38443c")
+                      ingredient_lines = wrap_pdf_text(line, small_font, cell_w-12)
+                      for li, txt in enumerate(ingredient_lines[:4]):
+                          d.text((x+4, ingredient_y+27+li*21), txt, font=small_font, fill="#38443c")
                       d.line((x, y+cell_h-8, x+cell_w, y+cell_h-8), fill="#d8d5ca", width=2)
                   pages.append(page)
               if pages:
