@@ -66,17 +66,17 @@ jobs:
           path = Path("lib/carnet.ts")
           source = path.read_text(encoding="utf-8")
           start = source.index("const generatedRecipeImages:")
-          end = source.index("\\n};", start)
+          end = source.index("\n};", start)
           block = source[start:end]
           for line in lines:
               rid = re.search(r'"(r-[^"]+)"', line).group(1)
               if f'"{rid}":' in block:
                   block = re.sub(r'(?m)^\\s*"' + re.escape(rid) + r'":.*\\n?', "", block)
-              block += "\\n" + line
+              block += "\n" + line
           source = source[:start] + block + source[end:]
           path.write_text(source, encoding="utf-8")
           test_ids = ["r-9f72f3e182","r-5e88cfd057","r-d66b61b9c1","r-14341387d6","r-9b996df25a","r-425ae8fe60","r-b03b260268","r-a9558230ac","r-fd328fb9e5","r-768e2e4a95","r-ac95798da5","r-2687b67896","r-8221a6ec1c","r-6aa446b619","r-744f060ece"]
-          Path("trigger.txt").write_text("ids:" + ",".join(test_ids) + "\\n", encoding="utf-8")
+          Path("trigger.txt").write_text("ids:" + ",".join(test_ids) + "\n", encoding="utf-8")
           print(f"Intégration contrôlée: {len(approved)} photos copiées; les 54 autres sont exclues. Lot test préparé: {len(test_ids)} recettes.")
           PY
           git config user.name "github-actions[bot]"
