@@ -71,7 +71,7 @@ jobs:
           for line in lines:
               rid = re.search(r'"(r-[^"]+)"', line).group(1)
               if f'"{rid}":' in block:
-                  block = re.sub(r'(?m)^\\s*"' + re.escape(rid) + r'":.*\\n?', "", block)
+                  block = re.sub(r'(?m)^\s*"' + re.escape(rid) + r'":.*\n?', "", block)
               block += "\n" + line
           source = source[:start] + block + source[end:]
           path.write_text(source, encoding="utf-8")
