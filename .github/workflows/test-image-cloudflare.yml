@@ -1,6 +1,7 @@
 name: Générer un lot de photos recettes
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - travail-cuisine-chic-ouf-design
