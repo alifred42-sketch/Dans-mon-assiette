@@ -155,6 +155,8 @@ jobs:
               existing_image = Path("public/recipe-images") / f"{rid}.webp"
               if existing_image.is_file() and existing_image.stat().st_size > 0:
                   print(f"IMAGE DÉJÀ PRÉSENTE : {name} ({rid}) — conservée.")
+                  # Une image déjà enregistrée est un élément terminé : avancer
+                  # uniquement sur ce succès vérifié, jamais sur une erreur API.
                   continue
 
               season_text = (name + " " + " ".join(ingredients)).lower()
@@ -1318,6 +1320,11 @@ jobs:
                       stopped_for_quota = True
                       next_start_index = item["catalog_index"]
                       break
+              except urllib.error.URLError as exc:
+                  print(f"ERREUR RÉSEAU : {exc}. Arrêt sur {rid}; reprise sur cette même recette.")
+                  stopped_for_quota = True
+                  next_start_index = item["catalog_index"]
+                  break
               except urllib.error.HTTPError as exc:
                   details = exc.read().decode("utf-8", "replace")[:1200]
                   print(f"Cloudflare HTTP {exc.code}. {details}")
