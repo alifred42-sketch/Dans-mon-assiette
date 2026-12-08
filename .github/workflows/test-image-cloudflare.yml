@@ -7,6 +7,7 @@ on:
       - travail-cuisine-chic-ouf-design
     paths:
       - trigger.txt
+      - .github/workflows/test-image-cloudflare.yml
 
 concurrency:
   group: cuisine-chic-ouf-photo-batch
