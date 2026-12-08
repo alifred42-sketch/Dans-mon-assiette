@@ -14,6 +14,8 @@ export function adaptGlutenFreeText(text: string, enabled = true): string {
     const normalized = match.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (/^(?:galettes?\s+)?(?:wraps?|tortillas?)(?:\s+(?:complets?|de\s+ble))?$/.test(normalized)) return "galettes souples sans gluten (maïs/riz), adaptées pour être roulées";
     if (/^pains?\s+(?:a)\s+burger$/.test(normalized)) return "pains à burger sans gluten";
+    if (/^galettes? de ble$/.test(normalized)) return "galettes souples sans gluten (maïs/riz)";
+    if (/^pains? (?:pita|panini)$/.test(normalized)) return "pains pita/panini sans gluten";
     if (/^(?:ble\s+type\s+ebly|ebly|ble\s+precuit)$/.test(normalized)) return "riz complet (ou sarrasin)";
     if (/^(?:semoule(?:\s+de\s+ble)?|couscous)$/.test(normalized)) return "semoule de maïs/riz sans gluten (type couscous)";
     if (/^(?:orzo|risoni)$/.test(normalized)) return "pâtes sans gluten en forme de risoni";
@@ -23,6 +25,8 @@ export function adaptGlutenFreeText(text: string, enabled = true): string {
       return sauceContext ? "fécule de maïs (maïzena), à délayer à froid" : "farine de riz (adaptée à la pâtisserie)";
     }
     if (/^chapelure(?:\s+(?:complete|classique))?$/.test(normalized)) return "chapelure certifiée sans gluten";
+    if (/^croutons?$/.test(normalized)) return "croûtons certifiés sans gluten";
+    if (/^seitan$/.test(normalized)) return "protéine de remplacement certifiée sans gluten, adaptée à la recette";
     if (/^(?:sauce\s+soja(?:\s+.*)?|shoyu)$/.test(normalized)) return "tamari certifié sans gluten";
     if (/^sauce\s+teriyaki$/.test(normalized)) return "sauce teriyaki sans gluten à base de tamari";
     if (/^(?:boulgour|burghul|freekeh|epeautre|seigle|orge|triticale)$/.test(normalized)) return "riz ou sarrasin";
