@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Temporary, guarded cleanup of one duplicated note on the test branch."""
+"""Temporary, guarded cleanup of one duplicated note on the test branch (retry 3)."""
 import json
 from pathlib import Path
 
