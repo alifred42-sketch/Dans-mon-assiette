@@ -1,6 +1,8 @@
 name: Générer un lot de photos recettes
 
 on:
+  schedule:
+    - cron: '0 2 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -21,8 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       TRIGGER_FILE: trigger.txt
     steps:
       - name: Récupérer le projet
