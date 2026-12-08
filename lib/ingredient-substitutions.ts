@@ -33,7 +33,7 @@ export function adaptGlutenFreeText(text: string, enabled = true): string {
     if (/^(?:sauce\s+soja(?:\s+.*)?|shoyu)$/.test(normalized)) return "tamari certifié sans gluten";
     if (/^sauce\s+teriyaki$/.test(normalized)) return "sauce teriyaki sans gluten à base de tamari";
     if (/^(?:boulgour|burghul|freekeh|epeautre|seigle|orge|triticale)$/.test(normalized)) return "riz ou sarrasin";
-    if (/^(?:tranches?\s+de\s+pain|pain\s+de\s+mie|pain\s+complet|toast|pain)$/.test(normalized)) return "pain sans gluten";
+    if (/^(?:tranches?\s+de\s+pain|tranches?\s+toastées|tranches?\s+toastees|pain\s+de\s+mie|pain\s+complet|pains?|toast)$/.test(normalized)) return "pain sans gluten";
     return match;
   });
 }
