@@ -10,7 +10,8 @@ const GLUTEN_FREE_PATTERN =
 export function adaptGlutenFreeText(text: string, enabled = true): string {
   if (!enabled || !text) return text;
   const sauceContext = /\b(?:sauce|béchamel|bechamel|liaison|épaissir|epaissir|crème|creme)\b/i.test(text);
-  return text.replace(GLUTEN_FREE_PATTERN, (match) => {
+  const preparedText = text.replace(/farine\\s+de\\s+pois\\s+chiches\\s*\\(ou\\s+de\\s+blé\\)/gi, "farine de pois chiches (ou farine de riz)");
+  return preparedText.replace(GLUTEN_FREE_PATTERN, (match) => {
     const normalized = match.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (/^(?:galettes?\s+)?(?:wraps?|tortillas?)(?:\s+(?:complets?|de\s+ble))?$/.test(normalized)) return "galettes souples sans gluten (maïs/riz), adaptées pour être roulées";
     if (/^pains?\s+(?:a)\s+burger$/.test(normalized)) return "pains à burger sans gluten";
@@ -27,6 +28,7 @@ export function adaptGlutenFreeText(text: string, enabled = true): string {
     if (/^chapelure(?:\s+(?:complete|classique))?$/.test(normalized)) return "chapelure certifiée sans gluten";
     if (/^croutons?$/.test(normalized)) return "croûtons certifiés sans gluten";
     if (/^seitan$/.test(normalized)) return "protéine de remplacement certifiée sans gluten, adaptée à la recette";
+    if (/^pate de speculoos$/.test(normalized)) return "pâte à tartiner certifiée sans gluten";
     if (/^(?:sauce\s+soja(?:\s+.*)?|shoyu)$/.test(normalized)) return "tamari certifié sans gluten";
     if (/^sauce\s+teriyaki$/.test(normalized)) return "sauce teriyaki sans gluten à base de tamari";
     if (/^(?:boulgour|burghul|freekeh|epeautre|seigle|orge|triticale)$/.test(normalized)) return "riz ou sarrasin";
