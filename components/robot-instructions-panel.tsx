@@ -42,7 +42,7 @@ export function RobotInstructionsPanel({ instructions }: { instructions?: RobotI
   const [showPicker, setShowPicker] = useState(false);
 
   useEffect(() => {
-    const refresh = () => setProfileDevice(readDevice());
+    const refresh = () => { setProfileDevice(readDevice()); setManualDevice(""); };
     refresh();
     window.addEventListener("storage", refresh);
     window.addEventListener("cuisine-chic-ouf-preferences-change", refresh);
