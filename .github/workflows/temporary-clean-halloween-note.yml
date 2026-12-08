@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - travail-cuisine-chic-ouf-design
-    paths:
-      - 'scripts/.temporary-clean-halloween-note.py'
 
 permissions:
   contents: write
