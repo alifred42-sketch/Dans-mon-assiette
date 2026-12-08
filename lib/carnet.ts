@@ -1955,6 +1955,20 @@ const AIRFRYER_MANUAL_OVERRIDES: Record<string, Partial<Recipe>> = {
   // Corrections demandées : les meringues/pavlovas et crèmes brûlées restent inchangées.
   "r-61050083ca": { airfryer_compatible: true, airfryer_temps: 20, airfryer_temperature: 195 },
   "veg-robot-019": { airfryer_compatible: true, airfryer_temps: 20, airfryer_temperature: 180 },
+  "r-b03b260268": { airfryer_compatible: true, airfryer_temps: 10, airfryer_temperature: 195, airfryer_note: "Cuire uniquement les steaks hachés à l’Airfryer ; préparer le pain et les crudités séparément." },
+  "r-4694f50d4c": { airfryer_compatible: true, airfryer_temps: 24, airfryer_temperature: 190, airfryer_note: "Cuire les pommes de terre grenaille et les morceaux de poulet dans le panier, sans le surcharger." },
+  "r-dceb04ad1c": { airfryer_compatible: true, airfryer_temps: 14, airfryer_temperature: 160, airfryer_note: "Verser la préparation dans un moule compatible Airfryer ; vérifier la prise au centre." },
+  "r-4b379875ab": { airfryer_compatible: true, airfryer_temps: 18, airfryer_temperature: 180, airfryer_note: "Cuire uniquement les roulés de poulet farcis ; servir avec les accompagnements préparés séparément." },
+  "r-1c67d35523": { airfryer_compatible: true, airfryer_temps: 10, airfryer_temperature: 180, airfryer_note: "Cuire uniquement les pavés de saumon ; préparer l’écrasé de pommes de terre et les légumes séparément." },
+  "r-c9cb14485f": { airfryer_compatible: true, airfryer_temps: 14, airfryer_temperature: 190, airfryer_note: "Cuire les boulettes en une seule couche, en les retournant à mi-cuisson." },
+  "r-5e225b83b2": { airfryer_compatible: true, airfryer_temps: 14, airfryer_temperature: 190, airfryer_note: "Cuire les boulettes en une seule couche, en les retournant à mi-cuisson." },
+  "r-b98c773116": { airfryer_compatible: true, airfryer_temps: 16, airfryer_temperature: 190, airfryer_note: "Cuire uniquement les légumes grillés dans le panier, en les remuant à mi-cuisson." },
+  "r-a373d67eb6": { airfryer_compatible: true, airfryer_temps: 9, airfryer_temperature: 200, airfryer_note: "Cuire uniquement les steaks hachés à l’Airfryer ; préparer les haricots verts et champignons séparément." },
+  "r-570d3ee146": { airfryer_compatible: true, airfryer_temps: 20, airfryer_temperature: 190, airfryer_note: "Cuire uniquement les pommes de terre grenaille assaisonnées ; vérifier leur tendreté à cœur." },
+  "r-a64a37703a": { airfryer_compatible: true, airfryer_temps: 15, airfryer_temperature: 190, airfryer_note: "Cuire les boulettes sans la sauce tomate ; préparer et réchauffer la sauce séparément." },
+  "r-ce3d93848f": { airfryer_compatible: true, airfryer_temps: 14, airfryer_temperature: 190, airfryer_note: "Cuire uniquement les escalopes panées à l’Airfryer ; faire revenir les courgettes séparément." },
+  "veg-pe-009": { airfryer_compatible: true, airfryer_temps: 12, airfryer_temperature: 190, airfryer_note: "Cuire les brochettes de tofu et légumes ; utiliser des piques adaptées à la chaleur ou retirer les piques en bois." },
+  "student-tendances-005": { airfryer_compatible: true, airfryer_temps: 12, airfryer_temperature: 190, airfryer_note: "Cuire les croquettes en petits tas aplatis, en les retournant à mi-cuisson." },
 };
 
 export const carnet = {
