@@ -1001,9 +1001,12 @@ apply("halloween-potions-031", "Élixir du vampire au cranberry sans alcool",
 apply("halloween-potions-032", "Philtre vert de la sorcière sans alcool",
  ["4 kiwis mûrs","200 ml de jus d’ananas","2 c. à soupe de sirop de menthe","200 ml d’eau gazeuse"], None, "10 min","0 min",4)
 apply("halloween-potions-035", "Shirley Temple de la terreur sans alcool",
- ["300 ml de ginger ale ou de limonade","1 c. à café de jus de citron","4 cl de sirop de grenadine","Glaçons"], None, "10 min","0 min",2)
+ None, None, "10 min","0 min",2)
 if "halloween-potions-035" in by:
-    by["halloween-potions-035"].setdefault("notes", []).append("Accessoire de présentation facultatif : 2 seringues alimentaires propres, sans aiguille.")
+    note = "Accessoire de présentation facultatif : 2 seringues alimentaires propres, sans aiguille."
+    notes = by["halloween-potions-035"].setdefault("notes", [])
+    if note not in notes:
+        notes.append(note)
 apply("halloween-potions-036", "Bloody Mary de la veuve noire",
  ["90 ml de vodka","180 ml de jus de tomate","1 c. à soupe de jus de citron","2 gouttes de Tabasco","1 pincée de sel de céleri","2 olives noires pour la décoration"], None, "10 min","0 min",2)
 apply("halloween-potions-038", "Spritz empoisonné à la mûre",
