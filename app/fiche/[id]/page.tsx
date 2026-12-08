@@ -10,6 +10,7 @@ import { RecipeComments, RecipeFeedbackSummary } from "@/components/recipe-feedb
 import { carnet, getRecipe, isPlaceholderIngredient } from "@/lib/carnet";
 import { displayRecipe } from "@/lib/recipe-display";
 import { RecipeHandsFree } from "@/components/recipe-hands-free";
+import { RobotInstructionsPanel } from "@/components/robot-instructions-panel";
 
 export function generateStaticParams() {
   return carnet.recipes.map((recipe) => ({ id: recipe.id }));
@@ -154,16 +155,6 @@ export default async function FichePage({
               </p>
             )}
           </section>
-          {recipe.robot.length > 0 && (
-            <section>
-              <h2 className="font-heading text-xl">🤖 Mr Cuisine</h2>
-              <ul className="mt-3 space-y-2 text-base leading-relaxed">
-                {recipe.robot.map((line, i) => (
-                  <li key={`robot-${i}`}>{instructionWithIngredients(line, `robot-${i}`)}</li>
-                ))}
-              </ul>
-            </section>
-          )}
         </>
       )}
 
@@ -175,14 +166,7 @@ export default async function FichePage({
           </ol>
         </section>
       ) : null}
-      {sections.length > 0 && recipe.robot.length > 0 && !sections.some((sec) => /mr cuisine|robot/i.test(sec.title)) ? (
-        <section>
-          <h2 className="font-heading text-xl">🤖 Mr Cuisine</h2>
-          <ol className="mt-3 list-decimal space-y-3 pl-5 text-base leading-relaxed">
-            {recipe.robot.map((line, i) => <li key={`robot-extra-${i}`}>{instructionWithIngredients(line, `robot-extra-${i}`)}</li>)}
-          </ol>
-        </section>
-      ) : null}
+      <RobotInstructionsPanel instructions={recipe.robot_instructions} />
       {ings.length > 0 && shopIngs.length === 0 && (
         <p className="text-xs text-muted-foreground">Rien de cette fiche n’est ajouté aux courses.</p>
       )}
