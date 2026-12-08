@@ -1951,6 +1951,12 @@ const generatedRecipeImages: Record<string, { image: string; imageAlt: string; i
 };
 
 
+const AIRFRYER_MANUAL_OVERRIDES: Record<string, Partial<Recipe>> = {
+  // Corrections demandées : les meringues/pavlovas et crèmes brûlées restent inchangées.
+  "r-61050083ca": { airfryer_compatible: true, airfryer_temps: 20, airfryer_temperature: 195 },
+  "veg-robot-019": { airfryer_compatible: true, airfryer_temps: 20, airfryer_temperature: 180 },
+};
+
 export const carnet = {
   ...data,
   recipes: [...recipesWithPdfOverrides, ...unmatchedPdfRecipes, ...springFestivalRecipes, ...summerFestivalRecipes, ...autumnSylvestreRecipes].map((recipe) => {
@@ -1958,7 +1964,7 @@ export const carnet = {
     const airfryerSafe = AIRFRYER_EXCLUDED_RECIPE_NAMES.has(recipeMatchKey(normalized.name))
       ? { ...normalized, airfryer_compatible: false, airfryer_temps: null, airfryer_temperature: null }
       : normalized;
-    return { ...airfryerSafe, ...(firstTwentyRecipeImages[airfryerSafe.id] ?? {}), ...(generatedRecipeImages[airfryerSafe.id] ?? {}) };
+    return { ...airfryerSafe, ...(firstTwentyRecipeImages[airfryerSafe.id] ?? {}), ...(generatedRecipeImages[airfryerSafe.id] ?? {}), ...(AIRFRYER_MANUAL_OVERRIDES[airfryerSafe.id] ?? {}) };
   }),
 } as Carnet;
 
