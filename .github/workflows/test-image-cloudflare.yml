@@ -140,18 +140,21 @@ jobs:
           out = Path("generated-batch")
           out.mkdir(exist_ok=True)
           manifest = []
+          preparation_blocked_index = None
           for offset, recipe in enumerate(selected):
               rid = str(recipe.get("id", "")).strip()
               name = str(recipe.get("name", "")).strip()
               ingredients = recipe.get("ingredients") or []
               ingredients = [str(x).strip() for x in ingredients if str(x).strip()]
               if not rid or not name or not ingredients:
-                  print(f"IGNORÉ (fiche incomplète) : {rid or 'sans identifiant'} — {name}")
-                  continue
+                  preparation_blocked_index = start + offset
+                  print(f"ARRÊT SANS SAUT : fiche incomplète à la position {preparation_blocked_index + 1} : {rid or 'sans identifiant'} — {name}")
+                  break
 
-              # Photos 122 et 123 conservées : validées lors du contrôle visuel.
-              if rid in {"r-5ff12b1c43", "r-97b2f9cdef"}:
-                  print(f"CONSERVÉE (déjà validée) : {name} ({rid})")
+              # Une recette sélectionnée sans image ne peut jamais être sautée.
+              existing_image = Path("public/recipe-images") / f"{rid}.webp"
+              if existing_image.is_file() and existing_image.stat().st_size > 0:
+                  print(f"IMAGE DÉJÀ PRÉSENTE : {name} ({rid}) — conservée.")
                   continue
 
               season_text = (name + " " + " ".join(ingredients)).lower()
@@ -1270,7 +1273,7 @@ jobs:
                   "No text, no letters, no watermark, no logo, no hands, no people, no packaging, no collage."
               ])
               prompt.extend(dish_rules)
-              manifest.append({"id": rid, "name": name, "ingredients": ingredients, "prompt": " ".join(x for x in prompt if x)})
+              manifest.append({"id": rid, "name": name, "ingredients": ingredients, "catalog_index": start + offset, "prompt": " ".join(x for x in prompt if x)})
           Path("batch-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           if not manifest:
               raise SystemExit("Aucune recette exploitable dans ce lot.")
@@ -1278,8 +1281,11 @@ jobs:
 
           made = []
           stopped_for_quota = False
+          next_start_index = preparation_blocked_index if preparation_blocked_index is not None else (manifest[0]["catalog_index"] if manifest else start)
           for index, item in enumerate(manifest, 1):
               rid = item["id"]
+              # Tant que la recette courante n'est pas enregistrée, le curseur reste dessus.
+              next_start_index = item["catalog_index"]
               print(f"[{index}/{len(manifest)}] Génération : {item['name']} ({rid})")
               # FLUX.1 schnell uses JSON (prompt + steps), unlike FLUX.2 Klein multipart.
               # Its prompt limit is 2048 characters; preserve recipe details and
@@ -1310,6 +1316,7 @@ jobs:
                       errors = json.dumps(errors_obj, ensure_ascii=False)[:1200]
                       print("ARRÊT : réponse Cloudflare sans image :", errors)
                       stopped_for_quota = True
+                      next_start_index = item["catalog_index"]
                       break
               except urllib.error.HTTPError as exc:
                   details = exc.read().decode("utf-8", "replace")[:1200]
@@ -1318,10 +1325,14 @@ jobs:
                       print("ARRÊT PROPRE : Cloudflare a refusé la génération. Vérifier le compte et son quota.")
                       stopped_for_quota = True
                       break
-                  raise
+                  print("ERREUR API/RESEAU : arrêt sur la recette courante; elle sera reprise au prochain lancement.")
+                  stopped_for_quota = True
+                  next_start_index = item["catalog_index"]
+                  break
               if raw is None:
                   print("ARRÊT : Cloudflare n'a fourni aucune image.")
                   stopped_for_quota = True
+                  next_start_index = item["catalog_index"]
                   break
               image = Image.open(BytesIO(raw)).convert("RGB")
               image = ImageOps.fit(image, (400, 400), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
@@ -1334,8 +1345,10 @@ jobs:
                       break
               if selected_quality is None:
                   path.unlink(missing_ok=True)
-                  print(f"REJET : impossible de passer sous 100 Ko pour {rid}.")
-                  continue
+                  print(f"ARRÊT SANS SAUT : impossible de passer sous 100 Ko pour {rid}; cette recette sera reprise.")
+                  stopped_for_quota = True
+                  next_start_index = item["catalog_index"]
+                  break
               info = out / f"{rid}.txt"
               info.write_text(
                   f"Recette : {item['name']}\nIdentifiant : {rid}\nIngrédients :\n" +
@@ -1344,13 +1357,16 @@ jobs:
                   encoding="utf-8"
               )
               made.append({"id": rid, "name": item["name"], "file": str(path), "kb": round(path.stat().st_size / 1024, 1)})
+              next_start_index = item["catalog_index"] + 1
               print(f"OK : {path} — {path.stat().st_size / 1024:.1f} Ko — moteur : {provider}")
               time.sleep(3)
 
           Path("batch-result.json").write_text(json.dumps({
               "requested": len(manifest), "generated": made,
               "stopped_for_quota_or_api": stopped_for_quota,
-              "start_index": start, "next_start_index": start + len(selected)
+              "start_index": start, "next_start_index": next_start_index,
+              "next_recipe_id": next((r.get("id") for r in recipes[next_start_index:next_start_index + 1]), None),
+              "resume_rule": "Le curseur reste sur la première recette non générée; seuls les fichiers WebP enregistrés avec succès font avancer le curseur."
           }, ensure_ascii=False, indent=2), encoding="utf-8")
           print(f"RÉSULTAT : {len(made)} photo(s) générée(s) sur {len(manifest)} demandée(s).")
           print(f"CONSOMMATION ESTIMÉE : {len(made) * 43.2:.2f} neurones (à confirmer dans le tableau de bord Cloudflare).")
