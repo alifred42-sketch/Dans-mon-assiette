@@ -1279,7 +1279,8 @@ jobs:
               # FLUX.1 schnell uses JSON (prompt + steps), unlike FLUX.2 Klein multipart.
               # Its prompt limit is 2048 characters; preserve recipe details and
               # appended global visual rules when compacting long prompts.
-              prompt_text = item["prompt"]
+              full_prompt_text = item["prompt"]
+              prompt_text = full_prompt_text
               if len(prompt_text) > 2048:
                   prompt_text = prompt_text[:1450].rstrip() + "\\n" + prompt_text[-590:].lstrip()
               body = json.dumps({"prompt": prompt_text, "steps": 4}, ensure_ascii=False).encode("utf-8")
@@ -1327,7 +1328,7 @@ jobs:
                   print("BASCULE AUTOMATIQUE VERS POLLINATIONS (endpoint historique sans clé).")
                   from urllib.parse import quote
                   poll_url = (
-                      "https://image.pollinations.ai/prompt/" + quote(prompt_text, safe="") +
+                      "https://image.pollinations.ai/prompt/" + quote(full_prompt_text, safe="") +
                       "?model=flux&width=512&height=512&nologo=true"
                   )
                   poll_request = urllib.request.Request(
