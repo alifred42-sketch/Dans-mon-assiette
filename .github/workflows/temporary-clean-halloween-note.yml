@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   cleanup-and-build:
     runs-on: ubuntu-latest
@@ -19,6 +23,10 @@ jobs:
         with:
           ref: travail-cuisine-chic-ouf-design
           persist-credentials: true
+      - name: Synchronize with the latest test branch
+        run: |
+          git fetch origin travail-cuisine-chic-ouf-design
+          git reset --hard origin/travail-cuisine-chic-ouf-design
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -36,7 +44,7 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /Dans-mon-assiette/previews/travail-cuisine-chic-ouf-design
-      - name: Remove temporary files and save correction safely
+      - name: Remove temporary files and save correction
         if: always()
         run: |
           set -e
@@ -46,6 +54,5 @@ jobs:
           git rm -f scripts/.temporary-clean-halloween-note.py .github/workflows/temporary-clean-halloween-note.yml || true
           if ! git diff --cached --quiet; then
             git commit -m "Nettoyer la note répétée de la fiche Halloween"
-            git pull --rebase origin travail-cuisine-chic-ouf-design
             git push origin travail-cuisine-chic-ouf-design
           fi
