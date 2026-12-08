@@ -3,12 +3,35 @@ export type RecipeSection = {
   lines: string[];
 };
 
+export type RobotDevice = "monsieur_cuisine" | "thermomix" | "cookeo";
+
+export type RobotInstructionStep = {
+  title?: string;
+  action: string;
+  duration?: string;
+  temperature?: string;
+  speed?: string;
+  direction?: "normal" | "inverse" | "not_applicable";
+  note?: string;
+};
+
+export type RobotInstructionBlock = {
+  compatible: boolean;
+  steps: RobotInstructionStep[];
+  compatibilityNote?: string;
+};
+
+export type RobotInstructions = Partial<Record<RobotDevice, RobotInstructionBlock>>;
+
 export type Recipe = {
   id: string;
   name: string;
   ingredients: string[];
   steps: string[];
+  /** Anciennes notes robot conservées pour migration contrôlée. */
   robot: string[];
+  /** Réglages séparés par appareil ; seuls les blocs vérifiés sont renseignés. */
+  robot_instructions?: RobotInstructions;
   notes: string[];
   sections?: RecipeSection[];
   blurb?: string;
