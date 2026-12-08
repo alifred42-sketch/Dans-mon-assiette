@@ -2,7 +2,7 @@ name: Pages
 
 on:
   push:
-    branches: [main, travail-cuisine-chic-ouf-design]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
