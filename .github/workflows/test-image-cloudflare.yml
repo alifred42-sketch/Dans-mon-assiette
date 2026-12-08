@@ -85,6 +85,8 @@ jobs:
 
           account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
           token = os.environ["CLOUDFLARE_API_TOKEN"]
+          if any(ch.isspace() for ch in account) or any(ch.isspace() for ch in token):
+              raise SystemExit("Secret Cloudflare invalide : espace ou caractère blanc détecté dans le nom/jeton.")
           trigger_path = Path(os.environ.get("TRIGGER_FILE", "trigger.txt"))
           if not trigger_path.is_file():
               raise SystemExit("Fichier trigger.txt absent : aucun lot autorisé.")
