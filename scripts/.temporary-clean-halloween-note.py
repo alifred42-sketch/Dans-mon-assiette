@@ -36,7 +36,6 @@ old_count = len(old_notes)
 recipe["notes"] = [note]
 data_path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
-# Re-read and verify persisted JSON plus untouched ingredients/steps.
 check = json.loads(data_path.read_text(encoding="utf-8"))
 saved = next(r for r in check["recipes"] if r.get("id") == recipe_id)
 assert saved["notes"] == [note]
