@@ -27,6 +27,8 @@ export type Recipe = {
   airfryer_compatible?: boolean;
   airfryer_temps?: number | null;
   airfryer_temperature?: number | null;
+  /** Précision sur les seuls éléments à cuire à l’Airfryer. */
+  airfryer_note?: string;
   fete?: string;
   sous_fete?: string;
   regime?: string;
