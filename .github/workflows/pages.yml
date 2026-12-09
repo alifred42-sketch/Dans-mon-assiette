@@ -58,7 +58,7 @@ jobs:
           from pathlib import Path
 
           source = Path("lib/carnet.ts").read_text(encoding="utf-8")
-          image_ids = sorted(set(re.findall(r"/recipe-images/(r-[a-f0-9]+)\\.webp", source)))
+          image_ids = sorted(set(re.findall(r"/recipe-images/(r-[a-f0-9]+)[.]webp", source)))
           if not image_ids:
               raise SystemExit("Aucune photo Cloudflare locale référencée.")
           missing = [rid for rid in image_ids if not (Path("public/recipe-images") / f"{rid}.webp").is_file()]
