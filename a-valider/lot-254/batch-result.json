@@ -1,0 +1,172 @@
+{
+  "requested": 27,
+  "generated": [
+    {
+      "id": "r-3a1d6f68c6",
+      "name": "Gratin léger pommes de terre & poireaux",
+      "file": "generated-batch/r-3a1d6f68c6.webp",
+      "kb": 27.3
+    },
+    {
+      "id": "r-7608384270",
+      "name": "Salade complète hiver poulet & légumes rôtis",
+      "file": "generated-batch/r-7608384270.webp",
+      "kb": 27.3
+    },
+    {
+      "id": "r-f7790c5b1a",
+      "name": "Sauté de poulet aux champignons & sauce crémeuse légère",
+      "file": "generated-batch/r-f7790c5b1a.webp",
+      "kb": 26.4
+    },
+    {
+      "id": "r-c3947a1435",
+      "name": "Saumon façon teriyaki léger & légumes croquants",
+      "file": "generated-batch/r-c3947a1435.webp",
+      "kb": 23.9
+    },
+    {
+      "id": "r-9aa4c08507",
+      "name": "Bowl méditerranéen maquereau & légumes rôtis",
+      "file": "generated-batch/r-9aa4c08507.webp",
+      "kb": 30.9
+    },
+    {
+      "id": "r-3f16c360b7",
+      "name": "Potée légère de légumes et poulet",
+      "file": "generated-batch/r-3f16c360b7.webp",
+      "kb": 24.0
+    },
+    {
+      "id": "r-4b379875ab",
+      "name": "Escalopes de poulet roulées mozzarella & tomates",
+      "file": "generated-batch/r-4b379875ab.webp",
+      "kb": 31.7
+    },
+    {
+      "id": "r-d6b315c75e",
+      "name": "Saumon fumé, pommes de terre tièdes & sauce fraîche",
+      "file": "generated-batch/r-d6b315c75e.webp",
+      "kb": 19.9
+    },
+    {
+      "id": "r-1521ded2c8",
+      "name": "Colin à la moutarde douce et aux poireaux",
+      "file": "generated-batch/r-1521ded2c8.webp",
+      "kb": 25.4
+    },
+    {
+      "id": "r-02ecf13059",
+      "name": "Poulet citron thym & légumes du four",
+      "file": "generated-batch/r-02ecf13059.webp",
+      "kb": 30.6
+    },
+    {
+      "id": "r-b2b3918bfe",
+      "name": "Blé façon risotto courgettes & poulet",
+      "file": "generated-batch/r-b2b3918bfe.webp",
+      "kb": 32.9
+    },
+    {
+      "id": "r-8475d1cf91",
+      "name": "Pommes de terre farcies au fromage frais & saumon",
+      "file": "generated-batch/r-8475d1cf91.webp",
+      "kb": 15.6
+    },
+    {
+      "id": "r-08fd2e4a38",
+      "name": "Assiette fraîcheur aux œufs, crudités et pommes de terre",
+      "file": "generated-batch/r-08fd2e4a38.webp",
+      "kb": 27.2
+    },
+    {
+      "id": "r-1fa9d156b4",
+      "name": "Émincé de poulet curry doux & légumes",
+      "file": "generated-batch/r-1fa9d156b4.webp",
+      "kb": 23.6
+    },
+    {
+      "id": "r-201811f784",
+      "name": "Courgettes façon gratin méditerranéen",
+      "file": "generated-batch/r-201811f784.webp",
+      "kb": 25.2
+    },
+    {
+      "id": "r-0e0f234326",
+      "name": "Poêlée tomate, courgette et œufs façon shakshuka",
+      "file": "generated-batch/r-0e0f234326.webp",
+      "kb": 30.9
+    },
+    {
+      "id": "r-8ac4802de7",
+      "name": "Blanquette de saumon légère aux poireaux",
+      "file": "generated-batch/r-8ac4802de7.webp",
+      "kb": 25.2
+    },
+    {
+      "id": "r-c9cb14485f",
+      "name": "Boulettes de poulet façon méditerranéenne",
+      "file": "generated-batch/r-c9cb14485f.webp",
+      "kb": 31.7
+    },
+    {
+      "id": "r-9f56f26c45",
+      "name": "Pommes de terre garnies façon tartiflette légère",
+      "file": "generated-batch/r-9f56f26c45.webp",
+      "kb": 28.4
+    },
+    {
+      "id": "r-93ec53d92f",
+      "name": "Pâtes crémeuses poulet champignons",
+      "file": "generated-batch/r-93ec53d92f.webp",
+      "kb": 27.9
+    },
+    {
+      "id": "r-e74139914e",
+      "name": "Salade complète lentilles corail, feta & légumes",
+      "file": "generated-batch/r-e74139914e.webp",
+      "kb": 26.0
+    },
+    {
+      "id": "r-5061ddc84e",
+      "name": "Dahl doux de lentilles corail aux légumes",
+      "file": "generated-batch/r-5061ddc84e.webp",
+      "kb": 30.0
+    },
+    {
+      "id": "r-b5d84e8dfe",
+      "name": "Poulet rôti, légumes fondants et sauce champignons légère",
+      "file": "generated-batch/r-b5d84e8dfe.webp",
+      "kb": 36.3
+    },
+    {
+      "id": "r-904e0943b1",
+      "name": "Gratin de courgettes façon lasagnes",
+      "file": "generated-batch/r-904e0943b1.webp",
+      "kb": 28.8
+    },
+    {
+      "id": "r-530be65cae",
+      "name": "Poulet façon blanquette aux champignons & carottes",
+      "file": "generated-batch/r-530be65cae.webp",
+      "kb": 18.6
+    },
+    {
+      "id": "r-85cce941ee",
+      "name": "Papillote de saumon aux légumes du jardin",
+      "file": "generated-batch/r-85cce941ee.webp",
+      "kb": 34.0
+    },
+    {
+      "id": "r-bcd8f8b73e",
+      "name": "Buddha bowl saumon fumé & légumes croquants",
+      "file": "generated-batch/r-bcd8f8b73e.webp",
+      "kb": 14.2
+    }
+  ],
+  "stopped_for_quota_or_api": false,
+  "start_index": 44,
+  "next_start_index": 94,
+  "next_recipe_id": "r-3822ce960b",
+  "resume_rule": "Le curseur reste sur la première recette non générée; seuls les fichiers WebP enregistrés avec succès font avancer le curseur."
+}
