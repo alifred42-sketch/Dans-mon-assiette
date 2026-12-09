@@ -1490,3 +1490,4 @@ jobs:
             catalogue-validation.pdf
           if-no-files-found: warn
           retention-days: 3
+# Relance du lot de validation de 15 recettes via trigger.txt.
