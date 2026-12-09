@@ -95,6 +95,30 @@ jobs:
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
 
+      - name: Intégrer les 6 photos validées du lot 253
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE_ID=16270248223
+          mkdir -p /tmp/lot253 public/recipe-images
+          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/alifred42-sketch/Dans-mon-assiette/actions/artifacts/$ARCHIVE_ID/zip" -o /tmp/lot253.zip
+          unzip -q /tmp/lot253.zip -d /tmp/lot253
+          ids=(r-fd328fb9e5 r-934c884001 r-12b98796b5 r-b1aca4b04c r-2687b67896 r-8221a6ec1c)
+          for id in "${ids[@]}"; do
+            src="/tmp/lot253/generated-batch/$id.webp"
+            test -s "$src" || { echo "Photo validée absente de l'archive : $id"; exit 1; }
+            cp "$src" "public/recipe-images/$id.webp"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/recipe-images
+          if ! git diff --cached --quiet; then
+            git commit -m "Intégrer les 6 photos validées du lot 253"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
       - name: Installer les outils image
         run: python -m pip install --quiet Pillow
 
