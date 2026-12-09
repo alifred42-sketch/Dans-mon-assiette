@@ -9,7 +9,6 @@ on:
       - travail-cuisine-chic-ouf-design
     paths:
       - trigger.txt
-      - .github/workflows/test-image-cloudflare.yml
 
 concurrency:
   group: cuisine-chic-ouf-photo-batch
@@ -70,6 +69,30 @@ jobs:
             git push origin "HEAD:$GITHUB_REF_NAME"
           else
             echo "Les photos du lot 229 sont déjà présentes."
+          fi
+
+      - name: Intégrer les 7 photos validées du lot 252
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE_ID=16266862192
+          mkdir -p /tmp/lot252 public/recipe-images
+          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/alifred42-sketch/Dans-mon-assiette/actions/artifacts/$ARCHIVE_ID/zip" -o /tmp/lot252.zip
+          unzip -q /tmp/lot252.zip -d /tmp/lot252
+          ids=(r-9f72f3e182 r-5e88cfd057 r-d66b61b9c1 r-14341387d6 r-b17bf4bbeb r-a9558230ac r-ac95798da5)
+          for id in "${ids[@]}"; do
+            src="/tmp/lot252/generated-batch/$id.webp"
+            test -s "$src" || { echo "Photo validée absente de l'archive : $id"; exit 1; }
+            cp "$src" "public/recipe-images/$id.webp"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/recipe-images
+          if ! git diff --cached --quiet; then
+            git commit -m "Intégrer les 7 photos validées du lot 252"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
 
       - name: Installer les outils image
@@ -1278,6 +1301,57 @@ jobs:
                   "No text, no letters, no watermark, no logo, no hands, no people, no packaging, no collage."
               ])
               prompt.extend(dish_rules)
+              # Reprises ciblées du lot 252 : remplacer le prompt générique pour imposer
+              # la lecture visuelle exacte des six recettes refusées.
+              strict_visual_prompts = {
+                  "r-fd328fb9e5": [
+                      "Photorealistic premium French cookbook food photography, square image.",
+                      "A REAL traditional fish parmentier baked in a deep oval ceramic oven dish. It must unmistakably be a parmentier, NOT a plated fish meal.",
+                      "A thick, continuous, generous layer of smooth mashed potatoes completely covers the fish filling from edge to edge. The mash is the dominant top layer, golden-brown and visibly gratiné, with clear fork ridges across the surface.",
+                      "One neat serving portion is lifted out to reveal the distinct moist layer of cooked flaked cod and softened leeks underneath the mash. The fish is shredded into flakes, never a whole fillet. The mash remains visibly thick above it.",
+                      "Only listed ingredients: cod or pollock, potatoes, leeks, skyr, lemon and herbs. No potato cubes, no roasted wedges, no separate fish fillet, no side dish.",
+                      "Warm appetizing golden side light, rustic deep terracotta baking dish, dark warm stone tabletop, subtle linen napkin, full dish visible at a 45-degree angle. No text, hands, packaging or collage."
+                  ],
+                  "r-934c884001": [
+                      "Photorealistic premium French cookbook food photography, square image.",
+                      "A REAL traditional salmon-and-cod parmentier baked in a deep rectangular ceramic oven dish. It must unmistakably be a layered fish parmentier, never a plated fish fillet meal.",
+                      "A thick, generous, continuous blanket of smooth mashed potato covers the entire top of the fish filling. The mash is visually dominant, deeply golden and gratiné with distinct fork ridges.",
+                      "One serving cut from the front reveals a moist lower layer of flaked salmon and cod beneath the mash. Fish must be in flakes, not intact fillets. The potato topping must clearly occupy the whole top half.",
+                      "Only listed ingredients: cod, salmon, potatoes, milk, skyr, chives, dill, lemon, pepper and garlic powder. No rice, no potato cubes, no whole fish pieces on top.",
+                      "Warm appetizing golden side light, deep sage-green ceramic baking dish, warm walnut tabletop, restrained dill sprig and folded natural linen, complete dish visible at a 45-degree angle. No text, hands, packaging or collage."
+                  ],
+                  "r-12b98796b5": [
+                      "Photorealistic premium French cookbook food photography, square image.",
+                      "A REAL traditional cod parmentier with vegetables baked in a deep round ceramic oven dish. It must unmistakably look like a parmentier, not a fish plate.",
+                      "A thick continuous layer of creamy mashed potato completely covers the filling, with a strongly golden grated-cheese crust and visible fork ridges. The golden mash topping is the dominant feature.",
+                      "A serving spoon has lifted one portion at the front, revealing a distinct lower layer of small flakes of cooked cod mixed with tiny carrot cubes. No intact cod fillet.",
+                      "Only listed ingredients: cod, potatoes, carrots, milk, light cream, lemon, grated emmental, salt, pepper and nutmeg. No potato chunks or side vegetables outside the dish.",
+                      "Warm appetizing oven-baked golden light, dark blue-grey oval baking dish on a warm beige stone surface, a small folded rust linen cloth, entire baking dish visible at a 45-degree angle. No text, hands, packaging or collage."
+                  ],
+                  "r-b1aca4b04c": [
+                      "Photorealistic premium French cookbook food photography, square image.",
+                      "Show a fully cooked cod fillet with a VERY CLEAR, THICK, CRUNCHY WHOLEMEAL BREADCRUMB CRUST. The brown wholemeal crumbs must visibly coat the top of the fish in a textured, crisp, golden layer; the coating is the unmistakable hero detail.",
+                      "The breadcrumb crust must be visibly coarse and golden-brown, not invisible, not a light dusting, not herbs alone, not plain white fish. Show a small broken edge revealing moist cooked cod under the crust.",
+                      "Serve with the listed steamed potatoes and green vegetables. Use parsley and garlic visibly in the crumb crust. A lemon wedge may appear because lemon is listed.",
+                      "Warm appetizing golden side light, dark olive-green plate on a warm taupe stone table, a few wholemeal crumbs near the plate and a small parsley sprig. Full plate visible, three-quarter angle. No sauce invented, no text, hands, packaging or collage."
+                  ],
+                  "r-2687b67896": [
+                      "Photorealistic premium French cookbook food photography, square image.",
+                      "Show cod and vegetables in a clearly visible, generous, glossy GOLDEN YELLOW CURRY SAUCE. The sauce must be unmistakably curry-coloured, rich saffron-gold with visible curry spices, never white, pale cream or plain yogurt-coloured.",
+                      "The cod is fully cooked and tender, nestled in the golden curry sauce with visible courgette and carrot pieces. Show a modest serving of wholegrain rice beside or beneath the curry, as listed.",
+                      "The skyr is incorporated into the curry but the finished sauce remains vivid warm golden-yellow, appetizing and glossy. Do not make a white sauce.",
+                      "Warm directional golden light, deep charcoal ceramic shallow bowl, muted terracotta linen and a few curry-spice accents outside the bowl. Full dish visible at a 45-degree angle. No text, hands, packaging or collage."
+                  ],
+                  "r-8221a6ec1c": [
+                      "Photorealistic premium French cookbook food photography, square image.",
+                      "Show fully cooked cod in a generous, visibly tomato-rich lemon sauce. The sauce must be warm red-orange and glossy from the cherry tomatoes and olive oil, never white, pale, milky or cream-coloured.",
+                      "Clearly show several bright red cherry tomato halves and visible courgette pieces around the cod. Lemon and fresh basil are visible as listed. The fish is tender and moist, lightly golden at the edges, not raw white and not dry.",
+                      "The tomato pieces and their red-orange cooking juices must be obvious at first glance; do not hide them under the fish and do not replace them with a white lemon sauce.",
+                      "Warm appetizing Mediterranean sunlight, rustic terracotta shallow plate on a warm beige stone tabletop, a few basil leaves and a small linen corner. Full plate visible at a 45-degree angle. No text, hands, packaging or collage."
+                  ]
+              }
+              if rid in strict_visual_prompts:
+                  prompt = strict_visual_prompts[rid]
               manifest.append({"id": rid, "name": name, "ingredients": ingredients, "catalog_index": start + offset, "prompt": " ".join(x for x in prompt if x)})
           Path("batch-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           if not manifest:
