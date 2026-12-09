@@ -28,6 +28,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Installer les dépendances du projet
+        run: npm ci
       - name: Migrer les données Airfryer sans modifier les champs existants
         if: github.ref == 'refs/heads/travail-cuisine-chic-ouf-design'
         run: node scripts/migrate-airfryer.mjs --write
