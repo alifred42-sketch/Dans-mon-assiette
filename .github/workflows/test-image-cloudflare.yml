@@ -1392,7 +1392,8 @@ jobs:
                   "r-5061ddc84e": "Photorealistic premium cookbook photo of red lentil dahl with vegetables. Show a thick golden-orange red lentil dahl with clearly visible green zucchini chunks and orange carrot pieces throughout, plus tomato-rich creamy texture. Zucchini must be recognizable and plentiful, not blended away or hidden. Present in a generous shallow bowl with visible lentils and vegetables, warm appetizing Indian-inspired styling, coconut milk sheen, no rice, no naan, no text."
               })
               if rid in strict_visual_prompts:
-                  prompt = strict_visual_prompts[rid]
+                  strict_prompt = strict_visual_prompts[rid]
+                  prompt = strict_prompt if isinstance(strict_prompt, list) else [strict_prompt]
               manifest.append({"id": rid, "name": name, "ingredients": ingredients, "catalog_index": start + offset, "prompt": " ".join(x for x in prompt if x)})
           Path("batch-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           if not manifest:
