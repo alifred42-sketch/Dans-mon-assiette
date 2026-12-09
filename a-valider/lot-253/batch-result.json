@@ -1,0 +1,46 @@
+{
+  "requested": 6,
+  "generated": [
+    {
+      "id": "r-fd328fb9e5",
+      "name": "Parmentier de poisson léger",
+      "file": "generated-batch/r-fd328fb9e5.webp",
+      "kb": 32.0
+    },
+    {
+      "id": "r-934c884001",
+      "name": "Parmentier de poisson au saumon et cabillaud",
+      "file": "generated-batch/r-934c884001.webp",
+      "kb": 21.7
+    },
+    {
+      "id": "r-12b98796b5",
+      "name": "🐟 Parmentier de cabillaud aux légumes",
+      "file": "generated-batch/r-12b98796b5.webp",
+      "kb": 35.6
+    },
+    {
+      "id": "r-b1aca4b04c",
+      "name": "Cabillaud croustillant aux herbes & légumes",
+      "file": "generated-batch/r-b1aca4b04c.webp",
+      "kb": 26.7
+    },
+    {
+      "id": "r-2687b67896",
+      "name": "Cabillaud au curry léger",
+      "file": "generated-batch/r-2687b67896.webp",
+      "kb": 21.4
+    },
+    {
+      "id": "r-8221a6ec1c",
+      "name": "Cabillaud au citron & tomates cerises",
+      "file": "generated-batch/r-8221a6ec1c.webp",
+      "kb": 25.1
+    }
+  ],
+  "stopped_for_quota_or_api": false,
+  "start_index": 38,
+  "next_start_index": 44,
+  "next_recipe_id": "r-3a1d6f68c6",
+  "resume_rule": "Le curseur reste sur la première recette non générée; seuls les fichiers WebP enregistrés avec succès font avancer le curseur."
+}
