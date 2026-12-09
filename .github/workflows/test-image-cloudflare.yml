@@ -668,7 +668,7 @@ jobs:
                       "Use only the listed ingredients. Make the salad and visible walnut halves easy to recognize; no invented toppings.",
                       "Wide pulled-back three-quarter overhead view: entire plate and full rim visible, plate about 60 percent of the square frame, generous tabletop space on every side. Warm ivory ceramic, light warm tabletop, soft natural daylight, appetizing colors. No close-up, watermark, signature, text, logo, hands or packaging."
                   ]
-              if "poire" in name.lower() and ("rôt" in name.lower() or "rot" in name.lower()):
+              if re.search(r"\bpoires?\b", name.lower()) and ("rôt" in name.lower() or "rot" in name.lower()):
                   prompt = [
                       "Photorealistic premium French dessert cookbook photography, exact recipe: " + name + ". Ingredients: " + ", ".join(ingredients) + ".",
                       "Show beautifully roasted pear halves or quarters, depending on the recipe, tender and glossy with visibly golden caramelized edges and warm amber surfaces. The pears must look genuinely roasted and appetizing, not raw, pale, or merely sliced fresh.",
@@ -1268,6 +1268,8 @@ jobs:
                   dish_rules.append("BURGER RULE: show one fully assembled, stacked gourmet burger with the bun on top and bottom, cooked patty inside, and melted cheese only if listed. Never deconstruct it or lay the components flat.")
               if any(word in normalized_name for word in ("gratin", "parmentier", "hachis")):
                   dish_rules.append("BAKED GRATIN RULE: show the dish baked in an actual oven dish with a clearly visible golden-brown bubbling or toasted crust. For parmentier, the browned mashed-potato topping must be unmistakable.")
+              if "parmentier" in normalized_name:
+                  dish_rules.append("STRICT PARMENTIER LAYER RULE: this must look unmistakably like a traditional French parmentier. Show a deep oven dish with a generous continuous thick layer of smooth mashed potato covering the entire top, golden browned with visible fork ridges. Show one neat serving cut open so the distinct lower layer of the recipe's cooked, flaked fish or meat and listed vegetables is visible beneath the mash. The mashed potato must occupy the top half and be visually dominant. NEVER show an intact fish fillet, a grilled fish steak, fish served beside potato cubes, roasted potato wedges, rice, or a plain plated fish dish. No whole fish fillet on top of the mash.")
               dish_rules.extend([
                   "STRICT INGREDIENT FIDELITY: use only ingredients explicitly listed in this recipe. Never invent or add rice, pasta, potatoes, bread, salad, vegetables, garnish, sauces or side dishes unless they appear in the ingredient list. Do not treat optional ingredients or notes as permission to add an unlisted accompaniment.",
                   "WARM COOKBOOK LOOK: warm directional natural side lighting, cozy golden-hour ambiance, golden-brown caramelized finish only where the cooking method calls for it, glossy rich sauce only when the recipe contains sauce, gentle natural steam for hot dishes, fresh herbs only when listed, vivid appetizing cooked textures. Never make cooked food look raw, dry, grey or undercooked.",
